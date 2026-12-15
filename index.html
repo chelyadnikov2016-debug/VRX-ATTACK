@@ -267,7 +267,7 @@
     .view-section {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       flex: 1;
       min-height: 0;
     }
@@ -464,7 +464,7 @@
     }
 
     .panel-header {
-      padding: 15px 18px 12px 18px;
+      padding: 14px 18px 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -547,7 +547,7 @@
       background: linear-gradient(to bottom, #d22730 66%, #009739 66%);
     }
 
-    /* Список устройств (используется в Обзоре и Устройствах) */
+    /* Список устройств */
     .device-list {
       display: flex;
       flex-direction: column;
@@ -559,7 +559,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 18px;
+      padding: 11px 18px;
       border-top: 1px solid #171821;
       cursor: pointer;
       transition: background 0.15s;
@@ -592,8 +592,8 @@
     }
 
     .device-icon {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 8px;
       background-color: #171923;
       border: 1px solid #232634;
@@ -620,23 +620,23 @@
     .device-details {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .device-name {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #f3f5fc;
       letter-spacing: 0.2px;
     }
 
     .device-os {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .device-loc {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-soft);
       display: flex;
       align-items: center;
@@ -645,12 +645,12 @@
     }
 
     .device-timer {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 6px;
-      margin-top: 2px;
+      margin-top: 1px;
     }
 
     .green-dot {
@@ -669,7 +669,7 @@
     }
 
     .badge {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       padding: 4px 9px;
       border-radius: 6px;
@@ -720,7 +720,7 @@
 
     /* Selected device right panel in overview */
     .selected-header {
-      padding: 16px 18px 12px 18px;
+      padding: 15px 18px 11px 18px;
       border-bottom: 1px solid #171821;
     }
 
@@ -735,8 +735,8 @@
     .info-rows {
       display: flex;
       flex-direction: column;
-      padding: 8px 18px 16px 18px;
-      gap: 11px;
+      padding: 8px 18px 14px 18px;
+      gap: 9px;
     }
 
     .info-row {
@@ -744,7 +744,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 11px;
-      padding-bottom: 8px;
+      padding-bottom: 7px;
       border-bottom: 1px solid #15161e;
     }
 
@@ -765,17 +765,150 @@
       gap: 6px;
     }
 
-    /* ================= VIEW 2: DEVICES LIST ================= */
-    #view-devices .panel {
+    /* ================= VIEW 2: УСТРОЙСТВА + КОМАНДЫ ================= */
+    #view-devices {
+      gap: 14px;
+    }
+
+    .devices-top-panel {
+      height: 315px;
+      flex-shrink: 0;
+    }
+
+    .commands-panel {
+      flex: 1;
+      min-height: 290px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .commands-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      border-bottom: 1px solid #171821;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
+    .command-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cmd-tab {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+      border: 1px solid transparent;
+    }
+
+    .cmd-tab:hover {
+      color: #d5d8e8;
+    }
+
+    .cmd-tab.active {
+      background-color: #161822;
+      border-color: #252838;
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .commands-grid {
+      padding: 12px 16px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      overflow-y: auto;
+      align-content: start;
       flex: 1;
     }
 
-    /* ================= VIEW 3: TRANSFER REPORT BETA ================= */
+    .cmd-card {
+      background-color: #12131a;
+      border: 1px solid #1b1d27;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 82px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      position: relative;
+    }
+
+    .cmd-card:hover {
+      background-color: #171923;
+      border-color: #2b2f42;
+      transform: translateY(-1px);
+    }
+
+    .cmd-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .cmd-icon-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      background-color: rgba(108, 71, 255, 0.08);
+      border: 1px solid rgba(108, 71, 255, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8a70ff;
+    }
+
+    .cmd-icon-box svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+    }
+
+    .cmd-lock {
+      color: #4f5364;
+      display: flex;
+      align-items: center;
+    }
+
+    .cmd-lock svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+    }
+
+    .cmd-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f0f2fa;
+      margin-bottom: 2px;
+    }
+
+    .cmd-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* ================= VIEW 3: ПЕРЕДАТЬ ОТЧЁТ BETA ================= */
     .transfer-top-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 14px;
-      height: 490px;
+      height: 470px;
       flex-shrink: 0;
     }
 
@@ -791,7 +924,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 11px 15px;
       border-radius: 10px;
       border: 1px solid #191b24;
       background-color: #12131a;
@@ -859,9 +992,8 @@
       color: var(--text-muted);
     }
 
-    /* Right Transfer Box */
     .transfer-form-panel {
-      padding: 22px 24px;
+      padding: 20px 24px;
       overflow-y: auto;
       justify-content: flex-start;
     }
@@ -881,7 +1013,7 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .check-box {
@@ -941,7 +1073,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .transfer-info-box {
@@ -975,7 +1107,7 @@
 
     .comment-textarea {
       width: 100%;
-      height: 74px;
+      height: 70px;
       background-color: #0d0e13;
       border: 1px solid #20222f;
       border-radius: 8px;
@@ -1001,7 +1133,7 @@
       font-size: 10.5px;
       color: var(--text-muted);
       margin-top: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .warning-box {
@@ -1009,7 +1141,7 @@
       border: 1px solid rgba(217, 130, 16, 0.22);
       border-radius: 8px;
       padding: 10px 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .warning-title {
@@ -1053,7 +1185,7 @@
     }
 
     .history-header {
-      padding: 16px 20px 14px 20px;
+      padding: 14px 20px 12px 20px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -1100,7 +1232,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 13px 20px;
+      padding: 12px 20px;
       border-bottom: 1px solid #161720;
     }
 
@@ -1154,6 +1286,30 @@
     .history-date {
       font-size: 10.5px;
       color: var(--text-muted);
+    }
+
+    /* Тост уведомление для команд */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background-color: #191b27;
+      border: 1px solid #5b3df5;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      box-shadow: 0 6px 24px rgba(0,0,0,0.5);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(8px);
+      transition: all 0.2s ease;
+      z-index: 9999;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
     }
   </style>
 </head>
@@ -1376,9 +1532,10 @@
         </div>
       </section>
 
-      <!-- ==================== VIEW 2: УСТРОЙСТВА ==================== -->
+      <!-- ==================== VIEW 2: УСТРОЙСТВА + КОМАНДЫ ==================== -->
       <section id="view-devices" class="view-section">
-        <div class="panel">
+        <!-- Верхняя панель: Список устройств -->
+        <div class="panel devices-top-panel">
           <div class="panel-header">
             <div>
               <div class="panel-title" style="font-size: 14px;">Список устройств</div>
@@ -1391,19 +1548,34 @@
           </div>
           <div class="device-list" id="fullDeviceList"></div>
         </div>
+
+        <!-- Нижняя панель: Команды -->
+        <div class="commands-panel">
+          <div class="commands-toolbar">
+            <div class="command-tabs" id="commandTabs">
+              <div class="cmd-tab active" data-cat="all">Все</div>
+              <div class="cmd-tab" data-cat="system">Система</div>
+              <div class="cmd-tab" data-cat="files">Файлы</div>
+              <div class="cmd-tab" data-cat="media">Медиа</div>
+              <div class="cmd-tab" data-cat="restricted">Ограниченные</div>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="commandSearchInput" placeholder="Поиск команды...">
+            </div>
+          </div>
+
+          <div class="commands-grid" id="commandsGrid"></div>
+        </div>
       </section>
 
       <!-- ==================== VIEW 3: ПЕРЕДАТЬ ОТЧЁТ BETA ==================== -->
       <section id="view-transfer" class="view-section">
         <div class="transfer-top-grid">
-          <!-- Left: Transfer Device List -->
           <div class="panel transfer-list-panel" id="transferDeviceList"></div>
-
-          <!-- Right: Transfer Form / Empty State -->
           <div class="panel transfer-form-panel" id="transferFormPanel"></div>
         </div>
 
-        <!-- Bottom: Transfer History -->
         <div class="history-panel">
           <div class="history-header">
             <div>
@@ -1420,8 +1592,10 @@
     </main>
   </div>
 
+  <div class="toast" id="toast"></div>
+
   <script>
-    // База устройств (точно по скриншотам)
+    // База устройств
     let devices = [
       {
         id: 'd1',
@@ -1529,10 +1703,151 @@
       }
     ];
 
-    // Устройства в списке "Передать отчёт"
-    let transferDevices = [...devices];
+    // Команды (точно по новому скриншоту)
+    const commandsList = [
+      {
+        title: 'Антивирус',
+        desc: 'Статус защиты',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`
+      },
+      {
+        title: 'Скриншот',
+        desc: 'Снимок экрана',
+        cat: 'media',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
+      },
+      {
+        title: 'Процессы',
+        desc: 'Список процессов',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/></svg>`
+      },
+      {
+        title: 'Фото с камеры',
+        desc: 'Доступ к камере',
+        cat: 'media',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>`
+      },
+      {
+        title: 'Полный отчет по процессам',
+        desc: 'Системный отчет',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>`
+      },
+      {
+        title: 'Завершить процесс',
+        desc: 'Остановка процесса',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>`
+      },
+      {
+        title: 'Создать папку',
+        desc: 'Новый каталог',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`
+      },
+      {
+        title: 'Удалить папку',
+        desc: 'Удаление каталога',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="9" y1="14" x2="15" y2="14"/></svg>`
+      },
+      {
+        title: 'Содержание директории',
+        desc: 'Просмотр каталога',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>`
+      },
+      {
+        title: 'Переместиться по директории',
+        desc: 'Навигация',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><polyline points="10 12 13 15 10 18"/></svg>`
+      },
+      {
+        title: 'Данные ПК',
+        desc: 'Сведения об устройстве',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`
+      },
+      {
+        title: 'Окно с сообщением',
+        desc: 'Системное сообщение',
+        cat: 'system',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`
+      },
+      {
+        title: 'Запись с веб-камеры',
+        desc: 'Видео с камеры',
+        cat: 'media',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>`
+      },
+      {
+        title: 'Запись аудио',
+        desc: 'Аудиозапись',
+        cat: 'media',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>`
+      },
+      {
+        title: 'Кейлоггер',
+        desc: 'Keyboard capture',
+        cat: 'system',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></svg>`
+      },
+      {
+        title: 'Открыть файл',
+        desc: 'Открытие файла',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
+      },
+      {
+        title: 'Записать файл',
+        desc: 'Создание файла',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><line x1="9" y1="15" x2="15" y2="15"/></svg>`
+      },
+      {
+        title: 'Скачать файл',
+        desc: 'Загрузка файла',
+        cat: 'files',
+        locked: false,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>`
+      },
+      {
+        title: 'Удалить файл',
+        desc: 'Удаление файла',
+        cat: 'files',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>`
+      },
+      {
+        title: 'Зашифровать файл',
+        desc: 'Шифрование файла',
+        cat: 'files',
+        locked: true,
+        icon: `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`
+      }
+    ];
 
-    // История переданных отчётов (по скриншотам)
+    let transferDevices = [...devices];
     let transferHistory = [
       {
         id: 'h1',
@@ -1563,13 +1878,23 @@
       }
     ];
 
-    // Состояние выбора
     let overviewSelectedId = 'd1';
-    let devicesSelectedId = 'd4'; // На скриншоте 1 выделено DESKTOP-F2J9C7L
-    let transferSelectedId = 'd1'; // На скриншоте 2 выбрано DESKTOP-R9M4T2V (клик по нему снимает выбор -> скриншот 3)
+    let devicesSelectedId = 'd4';
+    let transferSelectedId = 'd1';
     let transferComment = '';
+    let activeCommandCat = 'all';
+    let commandSearchQuery = '';
 
     const monitorIconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+    const lockIconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>`;
+
+    function showToast(text) {
+      const toast = document.getElementById('toast');
+      toast.textContent = text;
+      toast.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove('show'), 2200);
+    }
 
     // Переключение вкладок Sidebar
     document.querySelectorAll('.nav-item').forEach(item => {
@@ -1581,9 +1906,7 @@
 
         document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
         const activeSec = document.getElementById('view-' + targetView);
-        if (activeSec) {
-          activeSec.classList.add('active');
-        }
+        if (activeSec) activeSec.classList.add('active');
       });
     });
 
@@ -1677,13 +2000,70 @@
       });
     }
 
+    // Рендер сетки команд (Вкладка "Устройства" -> нижняя панель)
+    function renderCommands() {
+      const grid = document.getElementById('commandsGrid');
+      const q = commandSearchQuery.trim().toLowerCase();
+      grid.innerHTML = '';
+
+      const filtered = commandsList.filter(cmd => {
+        const catMatch =
+          activeCommandCat === 'all' ||
+          (activeCommandCat === 'restricted' ? cmd.locked : cmd.cat === activeCommandCat);
+        const textMatch = !q ||
+          cmd.title.toLowerCase().includes(q) ||
+          cmd.desc.toLowerCase().includes(q);
+        return catMatch && textMatch;
+      });
+
+      filtered.forEach(cmd => {
+        const card = document.createElement('div');
+        card.className = 'cmd-card';
+        card.innerHTML = `
+          <div class="cmd-card-top">
+            <div class="cmd-icon-box">${cmd.icon}</div>
+            ${cmd.locked ? `<div class="cmd-lock" title="Ограниченная команда">${lockIconSVG}</div>` : ''}
+          </div>
+          <div>
+            <div class="cmd-title">${cmd.title}</div>
+            <div class="cmd-desc">${cmd.desc}</div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          const selectedDev = devices.find(d => d.id === devicesSelectedId);
+          const devName = selectedDev ? selectedDev.name : 'устройству';
+          if (cmd.locked) {
+            showToast(`Команда «${cmd.title}» ограничена для ${devName}`);
+          } else {
+            showToast(`Команда «${cmd.title}» отправлена на ${devName}`);
+          }
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    // Вкладки фильтрации команд
+    document.querySelectorAll('#commandTabs .cmd-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('#commandTabs .cmd-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeCommandCat = tab.getAttribute('data-cat');
+        renderCommands();
+      });
+    });
+
+    // Поиск команд
+    document.getElementById('commandSearchInput').addEventListener('input', (e) => {
+      commandSearchQuery = e.target.value;
+      renderCommands();
+    });
+
     // Рендер вкладки "Передать отчёт BETA"
     function renderTransferView() {
       const listEl = document.getElementById('transferDeviceList');
       const formEl = document.getElementById('transferFormPanel');
       const historyListEl = document.getElementById('historyList');
 
-      // 1. Левая колонка со списком устройств
       listEl.innerHTML = '';
       transferDevices.forEach(dev => {
         const item = document.createElement('div');
@@ -1702,7 +2082,6 @@
           </div>
         `;
         item.addEventListener('click', () => {
-          // Повторный клик снимает выделение (как на 3 скриншоте)
           if (transferSelectedId === dev.id) {
             transferSelectedId = null;
           } else {
@@ -1714,7 +2093,6 @@
         listEl.appendChild(item);
       });
 
-      // 2. Правая колонка (выбранное устройство или пусто)
       const selectedDev = transferDevices.find(d => d.id === transferSelectedId);
       if (!selectedDev) {
         formEl.innerHTML = `<div class="empty-device-state">Устройство не выбрано</div>`;
@@ -1780,12 +2158,10 @@
         });
 
         document.getElementById('transferSubmitBtn').addEventListener('click', () => {
-          // Форматируем текущую дату
           const now = new Date();
           const pad = n => String(n).padStart(2, '0');
           const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-          // Добавляем в начало истории
           transferHistory.unshift({
             id: 'h_' + Date.now(),
             name: selectedDev.name,
@@ -1796,7 +2172,6 @@
             date: dateStr
           });
 
-          // Удаляем устройство из списка переданных
           transferDevices = transferDevices.filter(d => d.id !== selectedDev.id);
           transferSelectedId = null;
           transferComment = '';
@@ -1804,7 +2179,6 @@
         });
       }
 
-      // 3. Нижняя панель — История переданных отчётов
       document.getElementById('historyCountBadge').textContent = transferHistory.length;
       historyListEl.innerHTML = '';
 
@@ -1829,7 +2203,6 @@
       });
     }
 
-    // Поиск в Обзоре и Устройствах
     document.getElementById('overviewSearchInput').addEventListener('input', (e) => {
       renderOverviewDevices(e.target.value);
     });
@@ -1841,6 +2214,7 @@
     renderOverviewDevices();
     updateOverviewSelectedPanel();
     renderFullDevices();
+    renderCommands();
     renderTransferView();
   </script>
 </body>
