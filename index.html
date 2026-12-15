@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BEFO MALWARE - Control Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #090a0d;
+      --bg-panel: #101116;
+      --bg-card: #13141b;
+      --bg-card-hover: #181a22;
+      --border-color: #1c1e26;
+      --border-light: #262936;
+      --text-main: #ffffff;
+      --text-muted: #6e7282;
+      --text-dark: #4c4f5e;
+      --red: #e5392f;
+      --red-bright: #ff3b30;
+      --red-box: #8f2019;
+      --red-box-border: #b82920;
+      --purple: #7447ff;
+      --green: #2ecc71;
+      --green-text: #34d399;
+      --green-bg: rgba(16, 185, 129, 0.12);
+      --green-border: rgba(16, 185, 129, 0.25);
+      --red-badge-bg: rgba(229, 57, 47, 0.12);
+      --red-badge-border: rgba(229, 57, 47, 0.25);
+      --red-badge-text: #e84c42;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      user-select: none;
+    }
+
+    body {
+      background-color: var(--bg-body);
+      color: var(--text-main);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      font-size: 13px;
+    }
+
+    /* Кастомный скроллбар */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #4f35b8;
+      border-radius: 3px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 225px;
+      background-color: var(--bg-body);
+      border-right: 1px solid #14151b;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 12px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-top {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 6px;
+    }
+
+    .hamburger {
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-box {
+      width: 24px;
+      height: 24px;
+      background: linear-gradient(135deg, #8b5cf6, #6338ff);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 12px rgba(116, 71, 255, 0.5);
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      color: #fff;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 12px;
+      border-radius: 8px;
+      color: #a0a4b8;
+      font-weight: 500;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      border: 1px solid transparent;
+    }
+
+    .nav-item:hover {
+      background-color: #14151c;
+      color: #fff;
+    }
+
+    .nav-item.active {
+      background-color: #15171f;
+      color: #fff;
+      border-color: #222532;
+    }
+
+    .nav-item svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      flex-shrink: 0;
+    }
+
+    .nav-item.beta {
+      align-items: center;
+    }
+
+    .beta-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      font-size: 12px;
+      text-align: center;
+      width: 100%;
+    }
+
+    .beta-sub {
+      font-size: 10px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sidebar-footer {
+      border-top: 1px solid #16171f;
+      padding-top: 14px;
+      padding-left: 6px;
+      padding-right: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-val {
+      color: #c5c8d6;
+      font-weight: 600;
+    }
+
+    /* Main Wrapper */
+    .main-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 0%, #13141c 0%, #0b0c10 60%);
+    }
+
+    /* Topbar */
+    .topbar {
+      height: 54px;
+      border-bottom: 1px solid #16171f;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 24px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .top-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #14151c;
+      border: 1px solid #20222d;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #d0d3e0;
+      cursor: pointer;
+    }
+
+    .top-pill svg {
+      width: 12px;
+      height: 12px;
+      stroke: #9ca0b3;
+    }
+
+    .top-icon-btn {
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      color: #9ca0b3;
+      cursor: pointer;
+    }
+
+    .top-icon-btn:hover {
+      background-color: #14151c;
+      color: #fff;
+    }
+
+    /* Content Area */
+    .content {
+      flex: 1;
+      padding: 22px 26px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header Block */
+    .content-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .content-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      margin-bottom: 4px;
+    }
+
+    .content-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .export-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background-color: #14151c;
+      border: 1px solid #242736;
+      color: #e2e4f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .export-btn:hover {
+      background-color: #1b1d27;
+      border-color: #313549;
+    }
+
+    .export-btn svg {
+      width: 14px;
+      height: 14px;
+      stroke: #a0a4b8;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .stat-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    }
+
+    .stat-card.full-width {
+      grid-column: span 2;
+      justify-content: space-between;
+      padding-right: 28px;
+    }
+
+    .stat-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .stat-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, #9b231b, #7c1913);
+      border: 1px solid var(--red-box-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(229, 57, 47, 0.2);
+      flex-shrink: 0;
+    }
+
+    .stat-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: #ff6b61;
+    }
+
+    .stat-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #d8dbe8;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--red);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .stat-desc {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Circular Progress */
+    .gauge-container {
+      position: relative;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .gauge-svg {
+      width: 78px;
+      height: 78px;
+      transform: rotate(-90deg);
+    }
+
+    .gauge-bg {
+      fill: none;
+      stroke: #1d1f29;
+      stroke-width: 6;
+    }
+
+    .gauge-fill {
+      fill: none;
+      stroke: var(--red);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 201;
+      stroke-dashoffset: 100.5; /* 50% */
+    }
+
+    .gauge-text {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .gauge-label {
+      font-size: 8px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .gauge-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+      margin-top: 2px;
+    }
+
+    /* Bottom Split Section */
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 2.35fr 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 260px;
+    }
+
+    .panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      padding: 16px 18px 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background-color: #13141b;
+      border: 1px solid #20222e;
+      border-radius: 6px;
+      padding: 5px 10px;
+      width: 170px;
+    }
+
+    .search-box svg {
+      width: 12px;
+      height: 12px;
+      stroke: var(--text-muted);
+    }
+
+    .search-box input {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #fff;
+      font-size: 11px;
+      width: 100%;
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* Device List */
+    .device-list {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .device-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-top: 1px solid #171821;
+      cursor: pointer;
+      transition: background 0.15s;
+      position: relative;
+    }
+
+    .device-item:hover {
+      background-color: #14161f;
+    }
+
+    .device-item.active {
+      background: linear-gradient(90deg, rgba(116, 71, 255, 0.12) 0%, rgba(19, 20, 27, 0.4) 100%);
+    }
+
+    .device-item.active::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--purple);
+      box-shadow: 0 0 8px var(--purple);
+    }
+
+    .device-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .device-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: #181a24;
+      border: 1px solid #232634;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #8b90a6;
+    }
+
+    .device-icon svg {
+      width: 15px;
+      height: 15px;
+      stroke: currentColor;
+    }
+
+    .device-item.active .device-icon {
+      background-color: rgba(116, 71, 255, 0.15);
+      border-color: rgba(116, 71, 255, 0.35);
+      color: #a78bfa;
+    }
+
+    .device-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .device-name {
+      font-size: 12px;
+      font-weight: 700;
+      color: #f0f2fa;
+      letter-spacing: 0.2px;
+    }
+
+    .device-os {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .device-loc {
+      font-size: 11px;
+      color: #b5b9cc;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 1px;
+    }
+
+    .flag {
+      width: 14px;
+      height: 9px;
+      border-radius: 1.5px;
+      background: linear-gradient(to bottom, #ffffff 33.3%, #0039a6 33.3%, #0039a6 66.6%, #d52b1e 66.6%);
+      display: inline-block;
+      box-shadow: 0 0 2px rgba(0,0,0,0.5);
+    }
+
+    .device-timer {
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .green-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green);
+      box-shadow: 0 0 6px var(--green);
+      display: inline-block;
+    }
+
+    .device-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 6px;
+      letter-spacing: 0.2px;
+      text-transform: uppercase;
+    }
+
+    .badge-live {
+      background-color: var(--red-badge-bg);
+      border: 1px solid var(--red-badge-border);
+      color: var(--red-badge-text);
+    }
+
+    .badge-online {
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
+      color: var(--green-text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-online::before {
+      content: '';
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--green-text);
+    }
+
+    /* Selected Device Right Panel */
+    .selected-header {
+      padding: 16px 18px 12px 18px;
+      border-bottom: 1px solid #171821;
+    }
+
+    .selected-status {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--green-text);
+      margin-top: 4px;
+      letter-spacing: 0.4px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      padding: 8px 18px 16px 18px;
+      gap: 11px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #15161e;
+    }
+
+    .info-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .info-key {
+      color: var(--text-muted);
+    }
+
+    .info-val {
+      color: #e4e7f2;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-top">
+      <div class="brand">
+        <div class="hamburger">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </div>
+        <div class="logo-box">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
+        </div>
+        <span class="brand-name">BEFO MALWARE</span>
+      </div>
+
+      <nav class="nav-list">
+        <div class="nav-item active">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Обзор</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          <span>Устройства</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <span>Файлы</span>
+        </div>
+        <div class="nav-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <span>Активность</span>
+        </div>
+        <div class="nav-item beta">
+          <div class="beta-text">
+            <span>ПЕРЕДАТЬ ОТЧЁТ</span>
+            <span class="beta-sub">BETA</span>
+          </div>
+        </div>
+      </nav>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="footer-row">
+        <span>Приватность</span>
+        <span class="footer-val">ON</span>
+      </div>
+      <div class="footer-row">
+        <span>Core</span>
+        <span class="footer-val">v3.2.1</span>
+      </div>
+      <div class="footer-row">
+        <span>Protocol</span>
+        <span class="footer-val">TLS 1.3</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main-wrapper">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="top-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+        <span>RU</span>
+      </div>
+      <div class="top-pill">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>ANONIM</span>
+      </div>
+      <div class="top-icon-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </div>
+    </header>
+
+    <!-- Content -->
+    <main class="content">
+      <!-- Title Row -->
+      <div class="content-header">
+        <div>
+          <h1 class="content-title">Control Center</h1>
+          <p class="content-subtitle">Устройства, команды и активные сессии в одном интерфейсе</p>
+        </div>
+        <button class="export-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Экспорт логов
+        </button>
+      </div>
+
+      <!-- Stats Grid -->
+      <div class="stats-grid">
+        <!-- Card 1 -->
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">УСТРОЙСТВА ОНЛАЙН / ОФЛАЙН</div>
+            <div class="stat-value">7 / 1</div>
+            <div class="stat-desc">Всего устройств: 8</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
+            <div class="stat-value">98</div>
+            <div class="stat-desc">Пользователи с активным доступом</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">ОБЩЕЕ КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
+            <div class="stat-value">548</div>
+            <div class="stat-desc">За всё время работы проекта</div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="stat-card">
+          <div class="stat-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div class="stat-info">
+            <div class="stat-label">КОЛИЧЕСТВО ЛОГОВ ЗА ВСЁ ВРЕМЯ</div>
+            <div class="stat-value">29 383</div>
+            <div class="stat-desc">Общее число обработанных записей</div>
+          </div>
+        </div>
+
+        <!-- Card 5 (Full Width) -->
+        <div class="stat-card full-width">
+          <div class="stat-left">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН BEFO MALWARE</div>
+              <div class="stat-value">150</div>
+              <div class="stat-desc">Текущая активность системы</div>
+            </div>
+          </div>
+
+          <div class="gauge-container">
+            <svg class="gauge-svg">
+              <circle class="gauge-bg" cx="39" cy="39" r="32"></circle>
+              <circle class="gauge-fill" cx="39" cy="39" r="32"></circle>
+            </svg>
+            <div class="gauge-text">
+              <span class="gauge-label">Нагрузка на<br>проект</span>
+              <span class="gauge-val">50%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Grid -->
+      <div class="bottom-grid">
+        <!-- Connected Devices -->
+        <div class="panel">
+          <div class="panel-header">
+            <div>
+              <div class="panel-title">Подключённые устройства</div>
+              <div class="panel-sub">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
+            </div>
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="searchInput" placeholder="Поиск устройства...">
+            </div>
+          </div>
+
+          <div class="device-list" id="deviceList">
+            <!-- Item 1 -->
+            <div class="device-item active" data-id="1">
+              <div class="device-left">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div class="device-details">
+                  <div class="device-name">DESKTOP-R9M4T2V</div>
+                  <div class="device-os">Windows 11 Home 23H2 · 81 ms</div>
+                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.51</div>
+                  <div class="device-timer"><span class="green-dot"></span> Подключено: 0d 11h 53m 45s</div>
+                </div>
+              </div>
+              <div class="device-badges">
+                <span class="badge badge-live">прямой эфир</span>
+                <span class="badge badge-online">онлайн</span>
+              </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="device-item" data-id="2">
+              <div class="device-left">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div class="device-details">
+                  <div class="device-name">DESKTOP-3K7XSP1</div>
+                  <div class="device-os">Windows 10 Pro 22H2 · 88 ms</div>
+                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.77</div>
+                  <div class="device-timer"><span class="green-dot"></span> Подключено: 4d 02h 18m 18s</div>
+                </div>
+              </div>
+              <div class="device-badges">
+                <span class="badge badge-live">прямой эфир</span>
+                <span class="badge badge-online">онлайн</span>
+              </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="device-item" data-id="3">
+              <div class="device-left">
+                <div class="device-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </div>
+                <div class="device-details">
+                  <div class="device-name">DESKTOP-W6N8D4Q</div>
+                  <div class="device-os">Windows 11 Pro 24H2 · 75 ms</div>
+                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.104</div>
+                  <div class="device-timer"><span class="green-dot"></span> Подключено: 1d 06h 12m 09s</div>
+                </div>
+              </div>
+              <div class="device-badges">
+                <span class="badge badge-live">прямой эфир</span>
+                <span class="badge badge-online">онлайн</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Selected Device -->
+        <div class="panel">
+          <div class="selected-header">
+            <div class="panel-title">Выбранное устройство</div>
+            <div class="selected-status" id="selStatus">ОНЛАЙН</div>
+          </div>
+
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-key">Имя устройства</span>
+              <span class="info-val" id="selName">DESKTOP-R9M4T2V</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Операционная система</span>
+              <span class="info-val" id="selOS">Windows 11 Home 23H2</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Задержка</span>
+              <span class="info-val" id="selPing">81 ms</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Сетевая идентификация</span>
+              <span class="info-val">HIDDEN</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Последняя связь</span>
+              <span class="info-val">сейчас</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Подключено</span>
+              <span class="info-val" id="selTime">0d 11h 53m 45s</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">Страна</span>
+              <span class="info-val"><span class="flag"></span> Россия</span>
+            </div>
+            <div class="info-row">
+              <span class="info-key">IP адрес</span>
+              <span class="info-val" id="selIP">203.0.113.51</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Данные устройств для интерактивного переключения
+    const devicesData = {
+      1: {
+        name: 'DESKTOP-R9M4T2V',
+        os: 'Windows 11 Home 23H2',
+        ping: '81 ms',
+        time: '0d 11h 53m 45s',
+        ip: '203.0.113.51'
+      },
+      2: {
+        name: 'DESKTOP-3K7XSP1',
+        os: 'Windows 10 Pro 22H2',
+        ping: '88 ms',
+        time: '4d 02h 18m 18s',
+        ip: '203.0.113.77'
+      },
+      3: {
+        name: 'DESKTOP-W6N8D4Q',
+        os: 'Windows 11 Pro 24H2',
+        ping: '75 ms',
+        time: '1d 06h 12m 09s',
+        ip: '203.0.113.104'
+      }
+    };
+
+    const deviceItems = document.querySelectorAll('.device-item');
+    const selName = document.getElementById('selName');
+    const selOS = document.getElementById('selOS');
+    const selPing = document.getElementById('selPing');
+    const selTime = document.getElementById('selTime');
+    const selIP = document.getElementById('selIP');
+
+    deviceItems.forEach(item => {
+      item.addEventListener('click', () => {
+        // Убираем активный класс у всех
+        deviceItems.forEach(el => el.classList.remove('active'));
+        // Добавляем текущему
+        item.classList.add('active');
+
+        // Обновляем правую панель
+        const id = item.getAttribute('data-id');
+        const data = devicesData[id];
+        if (data) {
+          selName.textContent = data.name;
+          selOS.textContent = data.os;
+          selPing.textContent = data.ping;
+          selTime.textContent = data.time;
+          selIP.textContent = data.ip;
+        }
+      });
+    });
+
+    // Поиск по устройствам
+    const searchInput = document.getElementById('searchInput');
+    searchInput.addEventListener('input', (e) => {
+      const query = e.target.value.toLowerCase();
+      deviceItems.forEach(item => {
+        const name = item.querySelector('.device-name').textContent.toLowerCase();
+        const os = item.querySelector('.device-os').textContent.toLowerCase();
+        const ip = item.querySelector('.device-loc').textContent.toLowerCase();
+        const match = name.includes(query) || os.includes(query) || ip.includes(query);
+        item.style.display = match ? 'flex' : 'none';
+      });
+    });
+  </script>
+</body>
+</html>
