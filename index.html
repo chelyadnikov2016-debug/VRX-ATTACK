@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BEFO MALWARE - Control Center</title>
+  <title>VRX ATTACK - Control Center</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -1288,7 +1288,7 @@
       color: var(--text-muted);
     }
 
-    /* Тост уведомление для команд */
+    /* Тост уведомление */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -1325,7 +1325,7 @@
         <div class="logo-box">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="white"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg>
         </div>
-        <span class="brand-name">BEFO MALWARE</span>
+        <span class="brand-name">VRX ATTACK</span>
       </div>
 
       <nav class="nav-list">
@@ -1455,7 +1455,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
               </div>
               <div class="stat-info">
-                <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН BEFO MALWARE</div>
+                <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН VRX ATTACK</div>
                 <div class="stat-value">150</div>
                 <div class="stat-desc">Текущая активность системы</div>
               </div>
@@ -1534,7 +1534,6 @@
 
       <!-- ==================== VIEW 2: УСТРОЙСТВА + КОМАНДЫ ==================== -->
       <section id="view-devices" class="view-section">
-        <!-- Верхняя панель: Список устройств -->
         <div class="panel devices-top-panel">
           <div class="panel-header">
             <div>
@@ -1549,7 +1548,6 @@
           <div class="device-list" id="fullDeviceList"></div>
         </div>
 
-        <!-- Нижняя панель: Команды -->
         <div class="commands-panel">
           <div class="commands-toolbar">
             <div class="command-tabs" id="commandTabs">
@@ -1703,7 +1701,7 @@
       }
     ];
 
-    // Команды (точно по новому скриншоту)
+    // Команды
     const commandsList = [
       {
         title: 'Антивирус',
@@ -2000,7 +1998,7 @@
       });
     }
 
-    // Рендер сетки команд (Вкладка "Устройства" -> нижняя панель)
+    // Рендер сетки команд
     function renderCommands() {
       const grid = document.getElementById('commandsGrid');
       const q = commandSearchQuery.trim().toLowerCase();
