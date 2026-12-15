@@ -67,7 +67,7 @@
 
     /* Sidebar */
     .sidebar {
-      width: 220px;
+      width: 216px;
       background-color: var(--bg-body);
       border-right: 1px solid #14151c;
       display: flex;
@@ -80,7 +80,7 @@
     .sidebar-top {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     .brand {
@@ -124,8 +124,8 @@
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 12px;
-      padding: 11px 12px;
+      gap: 11px;
+      padding: 10px 12px;
       border-radius: 8px;
       color: #a0a4b8;
       font-weight: 600;
@@ -144,18 +144,19 @@
       background-color: #151720;
       color: #fff;
       border-color: #232635;
+      box-shadow: inset 2px 0 0 var(--purple);
     }
 
     .nav-item svg {
-      width: 16px;
-      height: 16px;
+      width: 15px;
+      height: 15px;
       stroke: currentColor;
       flex-shrink: 0;
     }
 
     .nav-item.beta {
       align-items: center;
-      padding: 10px 12px;
+      padding: 9px 10px;
     }
 
     .beta-text {
@@ -176,13 +177,13 @@
     }
 
     .sidebar-footer {
-      border-top: 1px solid #16171f;
-      padding-top: 14px;
-      padding-left: 6px;
-      padding-right: 6px;
+      background-color: #0c0d12;
+      border: 1px solid #16171f;
+      border-radius: 9px;
+      padding: 10px 10px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       font-size: 11px;
       color: var(--text-muted);
     }
@@ -209,14 +210,36 @@
 
     /* Topbar */
     .topbar {
-      height: 52px;
+      height: 50px;
       border-bottom: 1px solid #16171f;
       display: flex;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: space-between;
       padding: 0 22px;
-      gap: 10px;
       flex-shrink: 0;
+    }
+
+    .topbar-crumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .crumb-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      box-shadow: 0 0 8px var(--purple);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 9px;
     }
 
     .top-pill {
@@ -225,7 +248,7 @@
       gap: 6px;
       background-color: #14151c;
       border: 1px solid #20222d;
-      padding: 6px 11px;
+      padding: 5px 10px;
       border-radius: 7px;
       font-size: 11px;
       font-weight: 700;
@@ -240,8 +263,8 @@
     }
 
     .top-icon-btn {
-      width: 30px;
-      height: 30px;
+      width: 29px;
+      height: 29px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -258,7 +281,7 @@
     /* Content Area */
     .content {
       flex: 1;
-      padding: 20px 24px;
+      padding: 18px 22px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -276,18 +299,18 @@
       display: flex;
     }
 
-    /* ================= VIEW 1: OVERVIEW ================= */
+    /* ================= VIEW 1: ОБЗОР ================= */
     .content-header {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
     }
 
     .content-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
       letter-spacing: -0.3px;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .content-subtitle {
@@ -319,109 +342,155 @@
       stroke: #a0a4b8;
     }
 
+    /* 4 колонки вместо 2x2 */
     .stats-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
     }
 
     .stat-card {
       background-color: var(--bg-card);
       border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 18px 20px;
+      padding: 15px 16px;
       display: flex;
-      align-items: center;
-      gap: 18px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.22);
     }
 
-    .stat-card.full-width {
-      grid-column: span 2;
+    .stat-top {
+      display: flex;
+      align-items: center;
       justify-content: space-between;
-      padding-right: 28px;
-    }
-
-    .stat-left {
-      display: flex;
-      align-items: center;
-      gap: 18px;
     }
 
     .stat-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
       background: linear-gradient(145deg, #9b231b, #7c1913);
       border: 1px solid var(--red-box-border);
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 18px rgba(229, 57, 47, 0.2);
+      box-shadow: 0 0 16px rgba(229, 57, 47, 0.18);
       flex-shrink: 0;
     }
 
     .stat-icon svg {
-      width: 22px;
-      height: 22px;
+      width: 18px;
+      height: 18px;
       stroke: #ff6b61;
     }
 
     .stat-info {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 3px;
     }
 
     .stat-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: #d8dbe8;
-      letter-spacing: 0.3px;
+      letter-spacing: 0.25px;
       text-transform: uppercase;
     }
 
     .stat-value {
-      font-size: 26px;
+      font-size: 24px;
       font-weight: 800;
       color: var(--red);
-      line-height: 1.1;
+      line-height: 1.05;
       letter-spacing: -0.5px;
     }
 
     .stat-desc {
-      font-size: 11px;
+      font-size: 10.5px;
+      color: var(--text-muted);
+    }
+
+    /* Полоса активности с индикатором */
+    .activity-banner {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .activity-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex: 1;
+    }
+
+    .activity-middle {
+      flex: 1;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .activity-bar-track {
+      width: 100%;
+      height: 6px;
+      background-color: #1c1e29;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .activity-bar-fill {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, #9b231b, var(--red));
+      border-radius: 99px;
+      box-shadow: 0 0 10px rgba(229, 57, 47, 0.5);
+    }
+
+    .activity-bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .gauge-container {
       position: relative;
-      width: 78px;
-      height: 78px;
+      width: 62px;
+      height: 62px;
       display: flex;
       align-items: center;
       justify-content: center;
+      flex-shrink: 0;
     }
 
     .gauge-svg {
-      width: 78px;
-      height: 78px;
+      width: 62px;
+      height: 62px;
       transform: rotate(-90deg);
     }
 
     .gauge-bg {
       fill: none;
       stroke: #1d1f29;
-      stroke-width: 6;
+      stroke-width: 5;
     }
 
     .gauge-fill {
       fill: none;
       stroke: var(--red);
-      stroke-width: 6;
+      stroke-width: 5;
       stroke-linecap: round;
-      stroke-dasharray: 201;
-      stroke-dashoffset: 100.5;
+      stroke-dasharray: 160;
+      stroke-dashoffset: 80;
     }
 
     .gauge-text {
@@ -430,25 +499,19 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      line-height: 1.15;
-    }
-
-    .gauge-label {
-      font-size: 8px;
-      color: var(--text-muted);
-      font-weight: 600;
+      line-height: 1.1;
     }
 
     .gauge-val {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       color: #fff;
-      margin-top: 2px;
     }
 
+    /* Нижняя сетка обзора: слева выбранное устройство, справа список */
     .bottom-grid {
       display: grid;
-      grid-template-columns: 2.35fr 1fr;
+      grid-template-columns: 365px 1fr;
       gap: 14px;
       flex: 1;
       min-height: 250px;
@@ -464,17 +527,18 @@
     }
 
     .panel-header {
-      padding: 14px 18px 12px 18px;
+      padding: 13px 16px 11px 16px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
+      gap: 10px;
     }
 
     .panel-title {
       font-size: 13px;
       font-weight: 700;
       color: #fff;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .panel-sub {
@@ -490,7 +554,7 @@
       border: 1px solid #20222e;
       border-radius: 6px;
       padding: 6px 10px;
-      width: 185px;
+      width: 175px;
     }
 
     .search-box svg {
@@ -559,7 +623,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 18px;
+      padding: 10px 16px;
       border-top: 1px solid #171821;
       cursor: pointer;
       transition: background 0.15s;
@@ -588,7 +652,7 @@
     .device-left {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .device-icon {
@@ -665,13 +729,13 @@
     .device-badges {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
     }
 
     .badge {
       font-size: 9.5px;
       font-weight: 800;
-      padding: 4px 9px;
+      padding: 4px 8px;
       border-radius: 6px;
       letter-spacing: 0.2px;
       text-transform: uppercase;
@@ -718,46 +782,58 @@
       background-color: var(--gray-badge-text);
     }
 
-    /* Selected device right panel in overview */
+    /* Selected device left panel in overview */
     .selected-header {
-      padding: 15px 18px 11px 18px;
+      padding: 14px 16px 10px 16px;
       border-bottom: 1px solid #171821;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
 
     .selected-status {
       font-size: 10px;
       font-weight: 800;
       color: var(--green-text);
-      margin-top: 4px;
       letter-spacing: 0.4px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background-color: var(--green-bg);
+      border: 1px solid var(--green-border);
     }
 
+    /* 2-колоночная сетка характеристик выбранного устройства */
     .info-rows {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 14px;
+    }
+
+    .info-cell {
+      background-color: #13141c;
+      border: 1px solid #1c1e28;
+      border-radius: 8px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
-      padding: 8px 18px 14px 18px;
-      gap: 9px;
+      gap: 4px;
     }
 
-    .info-row {
-      display: flex;
+    .info-cell.wide {
+      grid-column: span 2;
+      flex-direction: row;
       justify-content: space-between;
       align-items: center;
-      font-size: 11px;
-      padding-bottom: 7px;
-      border-bottom: 1px solid #15161e;
-    }
-
-    .info-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
     }
 
     .info-key {
+      font-size: 10px;
       color: var(--text-muted);
     }
 
     .info-val {
+      font-size: 11.5px;
       color: #e4e7f2;
       font-weight: 700;
       display: flex;
@@ -765,19 +841,26 @@
       gap: 6px;
     }
 
-    /* ================= VIEW 2: УСТРОЙСТВА + КОМАНДЫ ================= */
+    /* ================= VIEW 2: УСТРОЙСТВА + КОМАНДЫ (2 колонки) ================= */
     #view-devices {
       gap: 14px;
     }
 
-    .devices-top-panel {
-      height: 315px;
-      flex-shrink: 0;
+    .devices-workspace {
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 14px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .devices-left-panel {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
 
     .commands-panel {
-      flex: 1;
-      min-height: 290px;
       background-color: var(--bg-panel);
       border: 1px solid var(--border-color);
       border-radius: 12px;
@@ -788,18 +871,41 @@
 
     .commands-toolbar {
       display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 13px 16px;
+      border-bottom: 1px solid #171821;
+      flex-shrink: 0;
+    }
+
+    .commands-toolbar-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 16px;
-      border-bottom: 1px solid #171821;
       gap: 12px;
-      flex-shrink: 0;
+    }
+
+    .target-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--text-soft);
+      background-color: #13141c;
+      border: 1px solid #202332;
+      padding: 5px 10px;
+      border-radius: 7px;
+    }
+
+    .target-chip strong {
+      color: #fff;
     }
 
     .command-tabs {
       display: flex;
       align-items: center;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
     .cmd-tab {
@@ -825,9 +931,9 @@
     }
 
     .commands-grid {
-      padding: 12px 16px;
+      padding: 14px 16px;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 10px;
       overflow-y: auto;
       align-content: start;
@@ -838,11 +944,11 @@
       background-color: #12131a;
       border: 1px solid #1b1d27;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 12px 13px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      min-height: 82px;
+      min-height: 84px;
       cursor: pointer;
       transition: all 0.15s ease;
       position: relative;
@@ -906,17 +1012,17 @@
     /* ================= VIEW 3: ПЕРЕДАТЬ ОТЧЁТ BETA ================= */
     .transfer-top-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 380px 1fr;
       gap: 14px;
-      height: 470px;
+      height: 450px;
       flex-shrink: 0;
     }
 
     .transfer-list-panel {
-      padding: 14px;
+      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       overflow-y: auto;
     }
 
@@ -924,8 +1030,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 11px 15px;
-      border-radius: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
       border: 1px solid #191b24;
       background-color: #12131a;
       cursor: pointer;
@@ -946,23 +1052,23 @@
     .transfer-device-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 11px;
     }
 
     .transfer-device-info {
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 2px;
     }
 
     .transfer-device-name {
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #fff;
     }
 
     .transfer-device-sub {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
@@ -970,30 +1076,30 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 4px;
+      gap: 3px;
     }
 
     .status-text-online {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: var(--green-text);
       letter-spacing: 0.3px;
     }
 
     .status-text-offline {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: var(--text-muted);
       letter-spacing: 0.3px;
     }
 
     .ping-text {
-      font-size: 11px;
+      font-size: 10.5px;
       color: var(--text-muted);
     }
 
     .transfer-form-panel {
-      padding: 20px 24px;
+      padding: 18px 22px;
       overflow-y: auto;
       justify-content: flex-start;
     }
@@ -1010,16 +1116,15 @@
 
     .selected-check-top {
       display: flex;
-      flex-direction: column;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 16px;
+      gap: 12px;
+      margin-bottom: 14px;
     }
 
     .check-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
       background-color: rgba(108, 71, 255, 0.08);
       border: 1px dashed rgba(108, 71, 255, 0.45);
       display: flex;
@@ -1029,8 +1134,8 @@
     }
 
     .check-box svg {
-      width: 20px;
-      height: 20px;
+      width: 18px;
+      height: 18px;
       stroke: currentColor;
     }
 
@@ -1044,7 +1149,7 @@
       background-color: #12131a;
       border: 1px solid #1e202b;
       border-radius: 10px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -1061,7 +1166,7 @@
       font-size: 12.5px;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .transfer-summary-sub {
@@ -1069,10 +1174,11 @@
       color: var(--text-muted);
     }
 
+    /* 4 поля в ряд */
     .transfer-info-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 9px;
       margin-bottom: 14px;
     }
 
@@ -1080,20 +1186,20 @@
       background-color: #12131a;
       border: 1px solid #1d1f2a;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 11px;
     }
 
     .transfer-info-label {
-      font-size: 9.5px;
+      font-size: 9px;
       font-weight: 700;
       color: var(--text-muted);
       text-transform: uppercase;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       letter-spacing: 0.3px;
     }
 
     .transfer-info-val {
-      font-size: 12px;
+      font-size: 11.5px;
       font-weight: 800;
       color: #f0f2fa;
     }
@@ -1107,11 +1213,11 @@
 
     .comment-textarea {
       width: 100%;
-      height: 70px;
+      height: 66px;
       background-color: #0d0e13;
       border: 1px solid #20222f;
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       color: #fff;
       font-size: 12px;
       resize: none;
@@ -1132,7 +1238,7 @@
       justify-content: space-between;
       font-size: 10.5px;
       color: var(--text-muted);
-      margin-top: 6px;
+      margin-top: 5px;
       margin-bottom: 10px;
     }
 
@@ -1140,7 +1246,7 @@
       background-color: rgba(217, 130, 16, 0.07);
       border: 1px solid rgba(217, 130, 16, 0.22);
       border-radius: 8px;
-      padding: 10px 12px;
+      padding: 9px 12px;
       margin-bottom: 12px;
     }
 
@@ -1148,7 +1254,7 @@
       font-size: 11px;
       font-weight: 800;
       color: #eab308;
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .warning-desc {
@@ -1162,7 +1268,7 @@
       background-color: var(--purple);
       border: none;
       border-radius: 8px;
-      padding: 11px;
+      padding: 10px;
       color: #fff;
       font-size: 12.5px;
       font-weight: 800;
@@ -1185,10 +1291,10 @@
     }
 
     .history-header {
-      padding: 14px 20px 12px 20px;
+      padding: 13px 20px 11px 20px;
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       border-bottom: 1px solid #171821;
     }
 
@@ -1198,14 +1304,14 @@
       color: #7c5cff;
       letter-spacing: 0.6px;
       text-transform: uppercase;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .history-title {
       font-size: 15px;
       font-weight: 800;
       color: #fff;
-      margin-bottom: 3px;
+      margin-bottom: 2px;
     }
 
     .history-sub {
@@ -1232,7 +1338,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 20px;
+      padding: 11px 20px;
       border-bottom: 1px solid #161720;
     }
 
@@ -1256,7 +1362,7 @@
     .history-device-sub {
       font-size: 11px;
       color: var(--text-muted);
-      margin-bottom: 4px;
+      margin-bottom: 3px;
     }
 
     .history-comment {
@@ -1267,9 +1373,8 @@
 
     .history-right {
       display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 6px;
+      align-items: center;
+      gap: 10px;
     }
 
     .badge-transferred {
@@ -1375,16 +1480,23 @@
   <div class="main-wrapper">
     <!-- Topbar -->
     <header class="topbar">
-      <div class="top-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
-        <span>RU</span>
+      <div class="topbar-crumb">
+        <span class="crumb-dot"></span>
+        <span>VRX ATTACK / <span id="topbarSectionName">Control Center</span></span>
       </div>
-      <div class="top-pill">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-        <span>ANONIM</span>
-      </div>
-      <div class="top-icon-btn">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+
+      <div class="topbar-right">
+        <div class="top-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span>RU</span>
+        </div>
+        <div class="top-pill">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span>ANONIM</span>
+        </div>
+        <div class="top-icon-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </div>
       </div>
     </header>
 
@@ -1404,10 +1516,13 @@
           </button>
         </div>
 
+        <!-- 4 карточки в ряд -->
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+              </div>
             </div>
             <div class="stat-info">
               <div class="stat-label">УСТРОЙСТВА ОНЛАЙН / ОФЛАЙН</div>
@@ -1417,8 +1532,10 @@
           </div>
 
           <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
             </div>
             <div class="stat-info">
               <div class="stat-label">КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
@@ -1428,53 +1545,109 @@
           </div>
 
           <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              </div>
             </div>
             <div class="stat-info">
-              <div class="stat-label">ОБЩЕЕ КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
+              <div class="stat-label">ОБЩЕЕ КОЛ-ВО ПОКУПАТЕЛЕЙ</div>
               <div class="stat-value">548</div>
               <div class="stat-desc">За всё время работы проекта</div>
             </div>
           </div>
 
           <div class="stat-card">
-            <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            <div class="stat-top">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              </div>
             </div>
             <div class="stat-info">
-              <div class="stat-label">КОЛИЧЕСТВО ЛОГОВ ЗА ВСЁ ВРЕМЯ</div>
+              <div class="stat-label">ЛОГОВ ЗА ВСЁ ВРЕМЯ</div>
               <div class="stat-value">29 383</div>
               <div class="stat-desc">Общее число обработанных записей</div>
             </div>
           </div>
+        </div>
 
-          <div class="stat-card full-width">
-            <div class="stat-left">
-              <div class="stat-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
-              </div>
-              <div class="stat-info">
-                <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН VRX ATTACK</div>
-                <div class="stat-value">150</div>
-                <div class="stat-desc">Текущая активность системы</div>
-              </div>
+        <!-- Полоса активности + нагрузка 50% -->
+        <div class="activity-banner">
+          <div class="activity-left">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
             </div>
+            <div class="stat-info">
+              <div class="stat-label">ПОЛЬЗОВАТЕЛЕЙ С АКТИВНЫМ VRX ATTACK</div>
+              <div class="stat-value">150</div>
+              <div class="stat-desc">Текущая активность системы</div>
+            </div>
+          </div>
 
-            <div class="gauge-container">
-              <svg class="gauge-svg">
-                <circle class="gauge-bg" cx="39" cy="39" r="32"></circle>
-                <circle class="gauge-fill" cx="39" cy="39" r="32"></circle>
-              </svg>
-              <div class="gauge-text">
-                <span class="gauge-label">Нагрузка на<br>проект</span>
-                <span class="gauge-val">50%</span>
-              </div>
+          <div class="activity-middle">
+            <div class="activity-bar-meta">
+              <span>Нагрузка на проект</span>
+              <span style="color:#fff; font-weight:700;">50%</span>
+            </div>
+            <div class="activity-bar-track">
+              <div class="activity-bar-fill"></div>
+            </div>
+          </div>
+
+          <div class="gauge-container">
+            <svg class="gauge-svg">
+              <circle class="gauge-bg" cx="31" cy="31" r="25.5"></circle>
+              <circle class="gauge-fill" cx="31" cy="31" r="25.5"></circle>
+            </svg>
+            <div class="gauge-text">
+              <span class="gauge-val">50%</span>
             </div>
           </div>
         </div>
 
+        <!-- Нижняя сетка обзора: слева выбранное устройство, справа список -->
         <div class="bottom-grid">
+          <div class="panel">
+            <div class="selected-header">
+              <div class="panel-title" style="margin-bottom:0;">Выбранное устройство</div>
+              <div class="selected-status" id="ovSelStatus">ОНЛАЙН</div>
+            </div>
+            <div class="info-rows">
+              <div class="info-cell wide">
+                <span class="info-key">Имя устройства</span>
+                <span class="info-val" id="ovSelName">DESKTOP-R9M4T2V</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">Операционная система</span>
+                <span class="info-val" id="ovSelOS">Windows 11 Home 23H2</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">Задержка</span>
+                <span class="info-val" id="ovSelPing">75 ms</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">Сетевая идентификация</span>
+                <span class="info-val">HIDDEN</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">Последняя связь</span>
+                <span class="info-val">сейчас</span>
+              </div>
+              <div class="info-cell wide">
+                <span class="info-key">Подключено</span>
+                <span class="info-val" id="ovSelTime">0d 11h 55m 49s</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">Страна</span>
+                <span class="info-val" id="ovSelCountry"><span class="flag flag-ru"></span> Россия</span>
+              </div>
+              <div class="info-cell">
+                <span class="info-key">IP адрес</span>
+                <span class="info-val" id="ovSelIP">203.0.113.51</span>
+              </div>
+            </div>
+          </div>
+
           <div class="panel">
             <div class="panel-header">
               <div>
@@ -1488,82 +1661,52 @@
             </div>
             <div class="device-list" id="overviewDeviceList"></div>
           </div>
-
-          <div class="panel">
-            <div class="selected-header">
-              <div class="panel-title">Выбранное устройство</div>
-              <div class="selected-status" id="ovSelStatus">ОНЛАЙН</div>
-            </div>
-            <div class="info-rows">
-              <div class="info-row">
-                <span class="info-key">Имя устройства</span>
-                <span class="info-val" id="ovSelName">DESKTOP-R9M4T2V</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Операционная система</span>
-                <span class="info-val" id="ovSelOS">Windows 11 Home 23H2</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Задержка</span>
-                <span class="info-val" id="ovSelPing">75 ms</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Сетевая идентификация</span>
-                <span class="info-val">HIDDEN</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Последняя связь</span>
-                <span class="info-val">сейчас</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Подключено</span>
-                <span class="info-val" id="ovSelTime">0d 11h 55m 49s</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">Страна</span>
-                <span class="info-val" id="ovSelCountry"><span class="flag flag-ru"></span> Россия</span>
-              </div>
-              <div class="info-row">
-                <span class="info-key">IP адрес</span>
-                <span class="info-val" id="ovSelIP">203.0.113.51</span>
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
       <!-- ==================== VIEW 2: УСТРОЙСТВА + КОМАНДЫ ==================== -->
       <section id="view-devices" class="view-section">
-        <div class="panel devices-top-panel">
-          <div class="panel-header">
-            <div>
-              <div class="panel-title" style="font-size: 14px;">Список устройств</div>
-              <div class="panel-sub" id="devicesViewSubCount">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
+        <div class="devices-workspace">
+          <!-- Слева: Список устройств -->
+          <div class="panel devices-left-panel">
+            <div class="panel-header" style="flex-direction:column; align-items:stretch;">
+              <div>
+                <div class="panel-title" style="font-size: 14px;">Список устройств</div>
+                <div class="panel-sub" id="devicesViewSubCount">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
+              </div>
+              <div class="search-box" style="width:100%; margin-top:8px;">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="devicesSearchInput" placeholder="Поиск устройства...">
+              </div>
             </div>
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="devicesSearchInput" placeholder="Поиск устройства...">
-            </div>
-          </div>
-          <div class="device-list" id="fullDeviceList"></div>
-        </div>
-
-        <div class="commands-panel">
-          <div class="commands-toolbar">
-            <div class="command-tabs" id="commandTabs">
-              <div class="cmd-tab active" data-cat="all">Все</div>
-              <div class="cmd-tab" data-cat="system">Система</div>
-              <div class="cmd-tab" data-cat="files">Файлы</div>
-              <div class="cmd-tab" data-cat="media">Медиа</div>
-              <div class="cmd-tab" data-cat="restricted">Ограниченные</div>
-            </div>
-            <div class="search-box">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="commandSearchInput" placeholder="Поиск команды...">
-            </div>
+            <div class="device-list" id="fullDeviceList"></div>
           </div>
 
-          <div class="commands-grid" id="commandsGrid"></div>
+          <!-- Справа: Команды -->
+          <div class="commands-panel">
+            <div class="commands-toolbar">
+              <div class="commands-toolbar-top">
+                <div class="target-chip">
+                  <span>Цель:</span>
+                  <strong id="commandTargetName">DESKTOP-F2J9C7L</strong>
+                </div>
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                  <input type="text" id="commandSearchInput" placeholder="Поиск команды...">
+                </div>
+              </div>
+
+              <div class="command-tabs" id="commandTabs">
+                <div class="cmd-tab active" data-cat="all">Все</div>
+                <div class="cmd-tab" data-cat="system">Система</div>
+                <div class="cmd-tab" data-cat="files">Файлы</div>
+                <div class="cmd-tab" data-cat="media">Медиа</div>
+                <div class="cmd-tab" data-cat="restricted">Ограниченные</div>
+              </div>
+            </div>
+
+            <div class="commands-grid" id="commandsGrid"></div>
+          </div>
         </div>
       </section>
 
@@ -1895,6 +2038,14 @@
     }
 
     // Переключение вкладок Sidebar
+    const sectionTitles = {
+      overview: 'Control Center',
+      devices: 'Устройства и команды',
+      files: 'Файлы',
+      activity: 'Активность',
+      transfer: 'Передать отчёт (BETA)'
+    };
+
     document.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
         const targetView = item.getAttribute('data-view');
@@ -1905,6 +2056,7 @@
         document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
         const activeSec = document.getElementById('view-' + targetView);
         if (activeSec) activeSec.classList.add('active');
+        document.getElementById('topbarSectionName').textContent = sectionTitles[targetView] || 'Control Center';
       });
     });
 
@@ -1950,8 +2102,11 @@
     function updateOverviewSelectedPanel() {
       const dev = devices.find(d => d.id === overviewSelectedId) || devices[0];
       if (!dev) return;
-      document.getElementById('ovSelStatus').textContent = dev.online ? 'ОНЛАЙН' : 'ОФЛАЙН';
-      document.getElementById('ovSelStatus').style.color = dev.online ? 'var(--green-text)' : 'var(--text-muted)';
+      const statusEl = document.getElementById('ovSelStatus');
+      statusEl.textContent = dev.online ? 'ОНЛАЙН' : 'ОФЛАЙН';
+      statusEl.style.color = dev.online ? 'var(--green-text)' : 'var(--text-muted)';
+      statusEl.style.background = dev.online ? 'var(--green-bg)' : 'var(--gray-badge-bg)';
+      statusEl.style.borderColor = dev.online ? 'var(--green-border)' : 'var(--gray-badge-border)';
       document.getElementById('ovSelName').textContent = dev.name;
       document.getElementById('ovSelOS').textContent = dev.os;
       document.getElementById('ovSelPing').textContent = dev.ping;
@@ -1993,9 +2148,15 @@
         el.addEventListener('click', () => {
           devicesSelectedId = dev.id;
           renderFullDevices(document.getElementById('devicesSearchInput').value);
+          updateCommandTarget();
         });
         container.appendChild(el);
       });
+    }
+
+    function updateCommandTarget() {
+      const selectedDev = devices.find(d => d.id === devicesSelectedId);
+      document.getElementById('commandTargetName').textContent = selectedDev ? selectedDev.name : 'Не выбрано';
     }
 
     // Рендер сетки команд
@@ -2212,6 +2373,7 @@
     renderOverviewDevices();
     updateOverviewSelectedPanel();
     renderFullDevices();
+    updateCommandTarget();
     renderCommands();
     renderTransferView();
   </script>
