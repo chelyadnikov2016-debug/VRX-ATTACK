@@ -9,20 +9,20 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-body: #090a0d;
-      --bg-panel: #101116;
-      --bg-card: #13141b;
-      --bg-card-hover: #181a22;
-      --border-color: #1c1e26;
-      --border-light: #262936;
+      --bg-body: #08090c;
+      --bg-panel: #0f1015;
+      --bg-card: #12131a;
+      --bg-card-hover: #171922;
+      --border-color: #1b1d26;
+      --border-light: #252836;
       --text-main: #ffffff;
       --text-muted: #6e7282;
-      --text-dark: #4c4f5e;
+      --text-soft: #b5b9cc;
       --red: #e5392f;
-      --red-bright: #ff3b30;
       --red-box: #8f2019;
       --red-box-border: #b82920;
-      --purple: #7447ff;
+      --purple: #6c47ff;
+      --purple-bright: #7c5cff;
       --green: #2ecc71;
       --green-text: #34d399;
       --green-bg: rgba(16, 185, 129, 0.12);
@@ -30,6 +30,9 @@
       --red-badge-bg: rgba(229, 57, 47, 0.12);
       --red-badge-border: rgba(229, 57, 47, 0.25);
       --red-badge-text: #e84c42;
+      --gray-badge-bg: rgba(110, 114, 130, 0.14);
+      --gray-badge-border: rgba(110, 114, 130, 0.28);
+      --gray-badge-text: #8b90a3;
     }
 
     * {
@@ -49,24 +52,24 @@
       font-size: 13px;
     }
 
-    /* Кастомный скроллбар */
+    /* Скроллбар */
     ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
     }
     ::-webkit-scrollbar-track {
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #4f35b8;
-      border-radius: 3px;
+      background: #5b3df5;
+      border-radius: 4px;
     }
 
     /* Sidebar */
     .sidebar {
-      width: 225px;
+      width: 220px;
       background-color: var(--bg-body);
-      border-right: 1px solid #14151b;
+      border-right: 1px solid #14151c;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -115,7 +118,7 @@
     .nav-list {
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 5px;
     }
 
     .nav-item {
@@ -125,22 +128,22 @@
       padding: 11px 12px;
       border-radius: 8px;
       color: #a0a4b8;
-      font-weight: 500;
-      font-size: 13px;
+      font-weight: 600;
+      font-size: 12.5px;
       cursor: pointer;
       transition: all 0.15s ease;
       border: 1px solid transparent;
     }
 
     .nav-item:hover {
-      background-color: #14151c;
+      background-color: #13141b;
       color: #fff;
     }
 
     .nav-item.active {
-      background-color: #15171f;
+      background-color: #151720;
       color: #fff;
-      border-color: #222532;
+      border-color: #232635;
     }
 
     .nav-item svg {
@@ -152,21 +155,24 @@
 
     .nav-item.beta {
       align-items: center;
+      padding: 10px 12px;
     }
 
     .beta-text {
       display: flex;
       flex-direction: column;
       line-height: 1.25;
-      font-size: 12px;
+      font-size: 11.5px;
       text-align: center;
       width: 100%;
+      font-weight: 700;
     }
 
     .beta-sub {
       font-size: 10px;
-      color: var(--text-muted);
-      font-weight: 600;
+      color: #9ca0b3;
+      font-weight: 700;
+      margin-top: 1px;
     }
 
     .sidebar-footer {
@@ -198,17 +204,17 @@
       display: flex;
       flex-direction: column;
       overflow: hidden;
-      background: radial-gradient(circle at 50% 0%, #13141c 0%, #0b0c10 60%);
+      background: radial-gradient(circle at 50% 0%, #11121a 0%, #0a0b0f 65%);
     }
 
     /* Topbar */
     .topbar {
-      height: 54px;
+      height: 52px;
       border-bottom: 1px solid #16171f;
       display: flex;
       align-items: center;
       justify-content: flex-end;
-      padding: 0 24px;
+      padding: 0 22px;
       gap: 10px;
       flex-shrink: 0;
     }
@@ -252,14 +258,25 @@
     /* Content Area */
     .content {
       flex: 1;
-      padding: 22px 26px;
+      padding: 20px 24px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 16px;
     }
 
-    /* Header Block */
+    .view-section {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .view-section.active {
+      display: flex;
+    }
+
+    /* ================= VIEW 1: OVERVIEW ================= */
     .content-header {
       display: flex;
       justify-content: space-between;
@@ -290,12 +307,10 @@
       font-size: 12px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .export-btn:hover {
       background-color: #1b1d27;
-      border-color: #313549;
     }
 
     .export-btn svg {
@@ -304,7 +319,6 @@
       stroke: #a0a4b8;
     }
 
-    /* Stats Grid */
     .stats-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -380,7 +394,6 @@
       color: var(--text-muted);
     }
 
-    /* Circular Progress */
     .gauge-container {
       position: relative;
       width: 78px;
@@ -408,7 +421,7 @@
       stroke-width: 6;
       stroke-linecap: round;
       stroke-dasharray: 201;
-      stroke-dashoffset: 100.5; /* 50% */
+      stroke-dashoffset: 100.5;
     }
 
     .gauge-text {
@@ -433,13 +446,12 @@
       margin-top: 2px;
     }
 
-    /* Bottom Split Section */
     .bottom-grid {
       display: grid;
       grid-template-columns: 2.35fr 1fr;
       gap: 14px;
       flex: 1;
-      min-height: 260px;
+      min-height: 250px;
     }
 
     .panel {
@@ -452,7 +464,7 @@
     }
 
     .panel-header {
-      padding: 16px 18px 12px 18px;
+      padding: 15px 18px 12px 18px;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
@@ -477,14 +489,15 @@
       background-color: #13141b;
       border: 1px solid #20222e;
       border-radius: 6px;
-      padding: 5px 10px;
-      width: 170px;
+      padding: 6px 10px;
+      width: 185px;
     }
 
     .search-box svg {
       width: 12px;
       height: 12px;
       stroke: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .search-box input {
@@ -500,19 +513,53 @@
       color: var(--text-muted);
     }
 
-    /* Device List */
+    /* Флаги */
+    .flag {
+      width: 15px;
+      height: 10px;
+      border-radius: 2px;
+      display: inline-block;
+      flex-shrink: 0;
+      box-shadow: 0 0 2px rgba(0,0,0,0.6);
+      position: relative;
+      overflow: hidden;
+    }
+    .flag-ru {
+      background: linear-gradient(to bottom, #ffffff 33.33%, #0039a6 33.33%, #0039a6 66.66%, #d52b1e 66.66%);
+    }
+    .flag-ua {
+      background: linear-gradient(to bottom, #0057b7 50%, #ffd700 50%);
+    }
+    .flag-kz {
+      background: #00afca;
+    }
+    .flag-kz::after {
+      content: '';
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: #fec50c;
+      border-radius: 50%;
+      top: 3px;
+      left: 5.5px;
+    }
+    .flag-by {
+      background: linear-gradient(to bottom, #d22730 66%, #009739 66%);
+    }
+
+    /* Список устройств (используется в Обзоре и Устройствах) */
     .device-list {
       display: flex;
       flex-direction: column;
       overflow-y: auto;
-      padding-right: 4px;
+      flex: 1;
     }
 
     .device-item {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 12px 16px;
+      padding: 13px 18px;
       border-top: 1px solid #171821;
       cursor: pointer;
       transition: background 0.15s;
@@ -524,7 +571,7 @@
     }
 
     .device-item.active {
-      background: linear-gradient(90deg, rgba(116, 71, 255, 0.12) 0%, rgba(19, 20, 27, 0.4) 100%);
+      background: linear-gradient(90deg, rgba(108, 71, 255, 0.14) 0%, rgba(16, 17, 22, 0.5) 100%);
     }
 
     .device-item.active::before {
@@ -545,15 +592,16 @@
     }
 
     .device-icon {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       border-radius: 8px;
-      background-color: #181a24;
+      background-color: #171923;
       border: 1px solid #232634;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #8b90a6;
+      flex-shrink: 0;
     }
 
     .device-icon svg {
@@ -562,9 +610,10 @@
       stroke: currentColor;
     }
 
-    .device-item.active .device-icon {
-      background-color: rgba(116, 71, 255, 0.15);
-      border-color: rgba(116, 71, 255, 0.35);
+    .device-item.active .device-icon,
+    .transfer-device-item.selected .device-icon {
+      background-color: rgba(108, 71, 255, 0.18);
+      border-color: rgba(108, 71, 255, 0.45);
       color: #a78bfa;
     }
 
@@ -575,9 +624,9 @@
     }
 
     .device-name {
-      font-size: 12px;
-      font-weight: 700;
-      color: #f0f2fa;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #f3f5fc;
       letter-spacing: 0.2px;
     }
 
@@ -588,20 +637,11 @@
 
     .device-loc {
       font-size: 11px;
-      color: #b5b9cc;
+      color: var(--text-soft);
       display: flex;
       align-items: center;
       gap: 6px;
       margin-top: 1px;
-    }
-
-    .flag {
-      width: 14px;
-      height: 9px;
-      border-radius: 1.5px;
-      background: linear-gradient(to bottom, #ffffff 33.3%, #0039a6 33.3%, #0039a6 66.6%, #d52b1e 66.6%);
-      display: inline-block;
-      box-shadow: 0 0 2px rgba(0,0,0,0.5);
     }
 
     .device-timer {
@@ -614,8 +654,8 @@
     }
 
     .green-dot {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       background-color: var(--green);
       box-shadow: 0 0 6px var(--green);
@@ -630,11 +670,12 @@
 
     .badge {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px 9px;
       border-radius: 6px;
       letter-spacing: 0.2px;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
     .badge-live {
@@ -654,13 +695,30 @@
 
     .badge-online::before {
       content: '';
-      width: 5px;
-      height: 5px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
       background-color: var(--green-text);
     }
 
-    /* Selected Device Right Panel */
+    .badge-offline {
+      background-color: var(--gray-badge-bg);
+      border: 1px solid var(--gray-badge-border);
+      color: var(--gray-badge-text);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge-offline::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background-color: var(--gray-badge-text);
+    }
+
+    /* Selected device right panel in overview */
     .selected-header {
       padding: 16px 18px 12px 18px;
       border-bottom: 1px solid #171821;
@@ -668,7 +726,7 @@
 
     .selected-status {
       font-size: 10px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--green-text);
       margin-top: 4px;
       letter-spacing: 0.4px;
@@ -701,10 +759,401 @@
 
     .info-val {
       color: #e4e7f2;
-      font-weight: 600;
+      font-weight: 700;
       display: flex;
       align-items: center;
       gap: 6px;
+    }
+
+    /* ================= VIEW 2: DEVICES LIST ================= */
+    #view-devices .panel {
+      flex: 1;
+    }
+
+    /* ================= VIEW 3: TRANSFER REPORT BETA ================= */
+    .transfer-top-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      height: 490px;
+      flex-shrink: 0;
+    }
+
+    .transfer-list-panel {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      overflow-y: auto;
+    }
+
+    .transfer-device-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: 1px solid #191b24;
+      background-color: #12131a;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .transfer-device-item:hover {
+      background-color: #161822;
+      border-color: #252838;
+    }
+
+    .transfer-device-item.selected {
+      background: linear-gradient(90deg, rgba(108, 71, 255, 0.18) 0%, rgba(24, 20, 48, 0.65) 100%);
+      border-color: #5b3df5;
+      box-shadow: 0 0 14px rgba(108, 71, 255, 0.18);
+    }
+
+    .transfer-device-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .transfer-device-info {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .transfer-device-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .transfer-device-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .transfer-device-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .status-text-online {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--green-text);
+      letter-spacing: 0.3px;
+    }
+
+    .status-text-offline {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--text-muted);
+      letter-spacing: 0.3px;
+    }
+
+    .ping-text {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Right Transfer Box */
+    .transfer-form-panel {
+      padding: 22px 24px;
+      overflow-y: auto;
+      justify-content: flex-start;
+    }
+
+    .empty-device-state {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #e2e5f2;
+    }
+
+    .selected-check-top {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .check-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: rgba(108, 71, 255, 0.08);
+      border: 1px dashed rgba(108, 71, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #7c5cff;
+    }
+
+    .check-box svg {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+    }
+
+    .selected-check-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .transfer-summary-card {
+      background-color: #12131a;
+      border: 1px solid #1e202b;
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .transfer-summary-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .transfer-summary-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .transfer-summary-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .transfer-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .transfer-info-box {
+      background-color: #12131a;
+      border: 1px solid #1d1f2a;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .transfer-info-label {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .transfer-info-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: #f0f2fa;
+    }
+
+    .comment-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .comment-textarea {
+      width: 100%;
+      height: 74px;
+      background-color: #0d0e13;
+      border: 1px solid #20222f;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #fff;
+      font-size: 12px;
+      resize: none;
+      outline: none;
+      transition: border 0.15s;
+    }
+
+    .comment-textarea:focus {
+      border-color: #5b3df5;
+    }
+
+    .comment-textarea::placeholder {
+      color: #4f5363;
+    }
+
+    .comment-counter-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-top: 6px;
+      margin-bottom: 12px;
+    }
+
+    .warning-box {
+      background-color: rgba(217, 130, 16, 0.07);
+      border: 1px solid rgba(217, 130, 16, 0.22);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+    }
+
+    .warning-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: #eab308;
+      margin-bottom: 4px;
+    }
+
+    .warning-desc {
+      font-size: 10.5px;
+      color: #b7aa94;
+      line-height: 1.4;
+    }
+
+    .transfer-submit-btn {
+      width: 100%;
+      background-color: var(--purple);
+      border: none;
+      border-radius: 8px;
+      padding: 11px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.15s, box-shadow 0.15s;
+    }
+
+    .transfer-submit-btn:hover {
+      background-color: var(--purple-bright);
+      box-shadow: 0 0 16px rgba(108, 71, 255, 0.4);
+    }
+
+    /* Transfer History Bottom Panel */
+    .history-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .history-header {
+      padding: 16px 20px 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 1px solid #171821;
+    }
+
+    .history-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #7c5cff;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+
+    .history-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 3px;
+    }
+
+    .history-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .history-count-badge {
+      background-color: #141620;
+      border: 1px solid #232636;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #e2e5f2;
+    }
+
+    .history-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .history-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 20px;
+      border-bottom: 1px solid #161720;
+    }
+
+    .history-item:last-child {
+      border-bottom: none;
+    }
+
+    .history-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .history-device-name {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 2px;
+    }
+
+    .history-device-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .history-comment {
+      font-size: 11px;
+      color: #c2c6d8;
+      font-style: italic;
+    }
+
+    .history-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .badge-transferred {
+      background-color: rgba(108, 71, 255, 0.15);
+      border: 1px solid rgba(108, 71, 255, 0.35);
+      color: #9d84ff;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 5px;
+      letter-spacing: 0.3px;
+    }
+
+    .history-date {
+      font-size: 10.5px;
+      color: var(--text-muted);
     }
   </style>
 </head>
@@ -724,23 +1173,24 @@
       </div>
 
       <nav class="nav-list">
-        <div class="nav-item active">
+        <div class="nav-item active" data-view="overview">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
           <span>Обзор</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" data-view="devices">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
           <span>Устройства</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" data-view="files">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           <span>Файлы</span>
         </div>
-        <div class="nav-item">
+        <div class="nav-item" data-view="activity">
           <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
           <span>Активность</span>
         </div>
-        <div class="nav-item beta">
+        <div class="nav-item beta" data-view="transfer">
+          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
           <div class="beta-text">
             <span>ПЕРЕДАТЬ ОТЧЁТ</span>
             <span class="beta-sub">BETA</span>
@@ -782,282 +1232,616 @@
       </div>
     </header>
 
-    <!-- Content -->
+    <!-- Content Views -->
     <main class="content">
-      <!-- Title Row -->
-      <div class="content-header">
-        <div>
-          <h1 class="content-title">Control Center</h1>
-          <p class="content-subtitle">Устройства, команды и активные сессии в одном интерфейсе</p>
-        </div>
-        <button class="export-btn">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-          Экспорт логов
-        </button>
-      </div>
 
-      <!-- Stats Grid -->
-      <div class="stats-grid">
-        <!-- Card 1 -->
-        <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      <!-- ==================== VIEW 1: ОБЗОР ==================== -->
+      <section id="view-overview" class="view-section active">
+        <div class="content-header">
+          <div>
+            <h1 class="content-title">Control Center</h1>
+            <p class="content-subtitle">Устройства, команды и активные сессии в одном интерфейсе</p>
           </div>
-          <div class="stat-info">
-            <div class="stat-label">УСТРОЙСТВА ОНЛАЙН / ОФЛАЙН</div>
-            <div class="stat-value">7 / 1</div>
-            <div class="stat-desc">Всего устройств: 8</div>
-          </div>
+          <button class="export-btn">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Экспорт логов
+          </button>
         </div>
 
-        <!-- Card 2 -->
-        <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-          </div>
-          <div class="stat-info">
-            <div class="stat-label">КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
-            <div class="stat-value">98</div>
-            <div class="stat-desc">Пользователи с активным доступом</div>
-          </div>
-        </div>
-
-        <!-- Card 3 -->
-        <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
-          </div>
-          <div class="stat-info">
-            <div class="stat-label">ОБЩЕЕ КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
-            <div class="stat-value">548</div>
-            <div class="stat-desc">За всё время работы проекта</div>
-          </div>
-        </div>
-
-        <!-- Card 4 -->
-        <div class="stat-card">
-          <div class="stat-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-          </div>
-          <div class="stat-info">
-            <div class="stat-label">КОЛИЧЕСТВО ЛОГОВ ЗА ВСЁ ВРЕМЯ</div>
-            <div class="stat-value">29 383</div>
-            <div class="stat-desc">Общее число обработанных записей</div>
-          </div>
-        </div>
-
-        <!-- Card 5 (Full Width) -->
-        <div class="stat-card full-width">
-          <div class="stat-left">
+        <div class="stats-grid">
+          <div class="stat-card">
             <div class="stat-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
             </div>
             <div class="stat-info">
-              <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН BEFO MALWARE</div>
-              <div class="stat-value">150</div>
-              <div class="stat-desc">Текущая активность системы</div>
+              <div class="stat-label">УСТРОЙСТВА ОНЛАЙН / ОФЛАЙН</div>
+              <div class="stat-value" id="statOnlineOffline">7 / 1</div>
+              <div class="stat-desc" id="statTotalDevices">Всего устройств: 8</div>
             </div>
           </div>
 
-          <div class="gauge-container">
-            <svg class="gauge-svg">
-              <circle class="gauge-bg" cx="39" cy="39" r="32"></circle>
-              <circle class="gauge-fill" cx="39" cy="39" r="32"></circle>
-            </svg>
-            <div class="gauge-text">
-              <span class="gauge-label">Нагрузка на<br>проект</span>
-              <span class="gauge-val">50%</span>
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
+              <div class="stat-value">98</div>
+              <div class="stat-desc">Пользователи с активным доступом</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">ОБЩЕЕ КОЛИЧЕСТВО ПОКУПАТЕЛЕЙ</div>
+              <div class="stat-value">548</div>
+              <div class="stat-desc">За всё время работы проекта</div>
+            </div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            </div>
+            <div class="stat-info">
+              <div class="stat-label">КОЛИЧЕСТВО ЛОГОВ ЗА ВСЁ ВРЕМЯ</div>
+              <div class="stat-value">29 383</div>
+              <div class="stat-desc">Общее число обработанных записей</div>
+            </div>
+          </div>
+
+          <div class="stat-card full-width">
+            <div class="stat-left">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+              </div>
+              <div class="stat-info">
+                <div class="stat-label">КОЛИЧЕСТВО ПОЛЬЗОВАТЕЛЕЙ, У КОТОРЫХ<br>СЕЙЧАС АКТИВЕН BEFO MALWARE</div>
+                <div class="stat-value">150</div>
+                <div class="stat-desc">Текущая активность системы</div>
+              </div>
+            </div>
+
+            <div class="gauge-container">
+              <svg class="gauge-svg">
+                <circle class="gauge-bg" cx="39" cy="39" r="32"></circle>
+                <circle class="gauge-fill" cx="39" cy="39" r="32"></circle>
+              </svg>
+              <div class="gauge-text">
+                <span class="gauge-label">Нагрузка на<br>проект</span>
+                <span class="gauge-val">50%</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
 
-      <!-- Bottom Grid -->
-      <div class="bottom-grid">
-        <!-- Connected Devices -->
+        <div class="bottom-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <div>
+                <div class="panel-title">Подключённые устройства</div>
+                <div class="panel-sub" id="overviewSubCount">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
+              </div>
+              <div class="search-box">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" id="overviewSearchInput" placeholder="Поиск устройства...">
+              </div>
+            </div>
+            <div class="device-list" id="overviewDeviceList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="selected-header">
+              <div class="panel-title">Выбранное устройство</div>
+              <div class="selected-status" id="ovSelStatus">ОНЛАЙН</div>
+            </div>
+            <div class="info-rows">
+              <div class="info-row">
+                <span class="info-key">Имя устройства</span>
+                <span class="info-val" id="ovSelName">DESKTOP-R9M4T2V</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Операционная система</span>
+                <span class="info-val" id="ovSelOS">Windows 11 Home 23H2</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Задержка</span>
+                <span class="info-val" id="ovSelPing">75 ms</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Сетевая идентификация</span>
+                <span class="info-val">HIDDEN</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Последняя связь</span>
+                <span class="info-val">сейчас</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Подключено</span>
+                <span class="info-val" id="ovSelTime">0d 11h 55m 49s</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">Страна</span>
+                <span class="info-val" id="ovSelCountry"><span class="flag flag-ru"></span> Россия</span>
+              </div>
+              <div class="info-row">
+                <span class="info-key">IP адрес</span>
+                <span class="info-val" id="ovSelIP">203.0.113.51</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: УСТРОЙСТВА ==================== -->
+      <section id="view-devices" class="view-section">
         <div class="panel">
           <div class="panel-header">
             <div>
-              <div class="panel-title">Подключённые устройства</div>
-              <div class="panel-sub">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
+              <div class="panel-title" style="font-size: 14px;">Список устройств</div>
+              <div class="panel-sub" id="devicesViewSubCount">8 зарегистрированных устройств · 7 онлайн · 1 офлайн</div>
             </div>
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input type="text" id="searchInput" placeholder="Поиск устройства...">
+              <input type="text" id="devicesSearchInput" placeholder="Поиск устройства...">
             </div>
           </div>
+          <div class="device-list" id="fullDeviceList"></div>
+        </div>
+      </section>
 
-          <div class="device-list" id="deviceList">
-            <!-- Item 1 -->
-            <div class="device-item active" data-id="1">
-              <div class="device-left">
-                <div class="device-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                </div>
-                <div class="device-details">
-                  <div class="device-name">DESKTOP-R9M4T2V</div>
-                  <div class="device-os">Windows 11 Home 23H2 · 81 ms</div>
-                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.51</div>
-                  <div class="device-timer"><span class="green-dot"></span> Подключено: 0d 11h 53m 45s</div>
-                </div>
-              </div>
-              <div class="device-badges">
-                <span class="badge badge-live">прямой эфир</span>
-                <span class="badge badge-online">онлайн</span>
-              </div>
-            </div>
+      <!-- ==================== VIEW 3: ПЕРЕДАТЬ ОТЧЁТ BETA ==================== -->
+      <section id="view-transfer" class="view-section">
+        <div class="transfer-top-grid">
+          <!-- Left: Transfer Device List -->
+          <div class="panel transfer-list-panel" id="transferDeviceList"></div>
 
-            <!-- Item 2 -->
-            <div class="device-item" data-id="2">
-              <div class="device-left">
-                <div class="device-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                </div>
-                <div class="device-details">
-                  <div class="device-name">DESKTOP-3K7XSP1</div>
-                  <div class="device-os">Windows 10 Pro 22H2 · 88 ms</div>
-                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.77</div>
-                  <div class="device-timer"><span class="green-dot"></span> Подключено: 4d 02h 18m 18s</div>
-                </div>
-              </div>
-              <div class="device-badges">
-                <span class="badge badge-live">прямой эфир</span>
-                <span class="badge badge-online">онлайн</span>
-              </div>
-            </div>
-
-            <!-- Item 3 -->
-            <div class="device-item" data-id="3">
-              <div class="device-left">
-                <div class="device-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                </div>
-                <div class="device-details">
-                  <div class="device-name">DESKTOP-W6N8D4Q</div>
-                  <div class="device-os">Windows 11 Pro 24H2 · 75 ms</div>
-                  <div class="device-loc"><span class="flag"></span> Россия · 203.0.113.104</div>
-                  <div class="device-timer"><span class="green-dot"></span> Подключено: 1d 06h 12m 09s</div>
-                </div>
-              </div>
-              <div class="device-badges">
-                <span class="badge badge-live">прямой эфир</span>
-                <span class="badge badge-online">онлайн</span>
-              </div>
-            </div>
-          </div>
+          <!-- Right: Transfer Form / Empty State -->
+          <div class="panel transfer-form-panel" id="transferFormPanel"></div>
         </div>
 
-        <!-- Selected Device -->
-        <div class="panel">
-          <div class="selected-header">
-            <div class="panel-title">Выбранное устройство</div>
-            <div class="selected-status" id="selStatus">ОНЛАЙН</div>
+        <!-- Bottom: Transfer History -->
+        <div class="history-panel">
+          <div class="history-header">
+            <div>
+              <div class="history-kicker">TRANSFER HISTORY</div>
+              <div class="history-title">Переданные отчёты</div>
+              <div class="history-sub">История хранится локально в браузере.</div>
+            </div>
+            <div class="history-count-badge" id="historyCountBadge">3</div>
           </div>
-
-          <div class="info-rows">
-            <div class="info-row">
-              <span class="info-key">Имя устройства</span>
-              <span class="info-val" id="selName">DESKTOP-R9M4T2V</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Операционная система</span>
-              <span class="info-val" id="selOS">Windows 11 Home 23H2</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Задержка</span>
-              <span class="info-val" id="selPing">81 ms</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Сетевая идентификация</span>
-              <span class="info-val">HIDDEN</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Последняя связь</span>
-              <span class="info-val">сейчас</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Подключено</span>
-              <span class="info-val" id="selTime">0d 11h 53m 45s</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">Страна</span>
-              <span class="info-val"><span class="flag"></span> Россия</span>
-            </div>
-            <div class="info-row">
-              <span class="info-key">IP адрес</span>
-              <span class="info-val" id="selIP">203.0.113.51</span>
-            </div>
-          </div>
+          <div class="history-list" id="historyList"></div>
         </div>
-      </div>
+      </section>
+
     </main>
   </div>
 
   <script>
-    // Данные устройств для интерактивного переключения
-    const devicesData = {
-      1: {
+    // База устройств (точно по скриншотам)
+    let devices = [
+      {
+        id: 'd1',
         name: 'DESKTOP-R9M4T2V',
         os: 'Windows 11 Home 23H2',
-        ping: '81 ms',
-        time: '0d 11h 53m 45s',
-        ip: '203.0.113.51'
+        ping: '75 ms',
+        transferPing: '72 ms',
+        country: 'Россия',
+        flag: 'ru',
+        ip: '203.0.113.51',
+        uptime: '0d 11h 55m 49s',
+        transferUptime: '0d 11h 56m 17s',
+        online: true
       },
-      2: {
+      {
+        id: 'd2',
         name: 'DESKTOP-3K7XSP1',
         os: 'Windows 10 Pro 22H2',
-        ping: '88 ms',
-        time: '4d 02h 18m 18s',
-        ip: '203.0.113.77'
+        ping: '75 ms',
+        transferPing: '69 ms',
+        country: 'Россия',
+        flag: 'ru',
+        ip: '203.0.113.77',
+        uptime: '4d 02h 20m 22s',
+        transferUptime: '4d 02h 20m 22s',
+        online: true
       },
-      3: {
+      {
+        id: 'd3',
         name: 'DESKTOP-W6N8D4Q',
         os: 'Windows 11 Pro 24H2',
-        ping: '75 ms',
-        time: '1d 06h 12m 09s',
-        ip: '203.0.113.104'
+        ping: '94 ms',
+        transferPing: '100 ms',
+        country: 'Россия',
+        flag: 'ru',
+        ip: '203.0.113.104',
+        uptime: '0d 00h 04m 25s',
+        transferUptime: '0d 00h 04m 25s',
+        online: true
+      },
+      {
+        id: 'd4',
+        name: 'DESKTOP-F2J9C7L',
+        os: 'Windows 11 Pro 23H2',
+        ping: '175 ms',
+        transferPing: '221 ms',
+        country: 'Украина',
+        flag: 'ua',
+        ip: '198.51.100.41',
+        uptime: '0d 07h 34m 34s',
+        transferUptime: '0d 07h 34m 34s',
+        online: true
+      },
+      {
+        id: 'd5',
+        name: 'DESKTOP-P5R2B9X',
+        os: 'Windows 10 Home 22H2',
+        ping: '80 ms',
+        transferPing: '69 ms',
+        country: 'Россия',
+        flag: 'ru',
+        ip: '203.0.113.133',
+        uptime: '0d 00h 04m 07s',
+        transferUptime: '0d 00h 04m 07s',
+        online: true
+      },
+      {
+        id: 'd6',
+        name: 'DESKTOP-N4C7K6A',
+        os: 'Windows 11 Pro 23H2',
+        ping: '195 ms',
+        transferPing: '175 ms',
+        country: 'Казахстан',
+        flag: 'kz',
+        ip: '192.0.2.63',
+        uptime: '2d 14h 16m 02s',
+        transferUptime: '2d 14h 16m 02s',
+        online: true
+      },
+      {
+        id: 'd7',
+        name: 'DESKTOP-T8H3V5S',
+        os: 'Windows 10 Pro 22H2',
+        ping: '81 ms',
+        transferPing: '72 ms',
+        country: 'Беларусь',
+        flag: 'by',
+        ip: '198.51.100.86',
+        uptime: '0d 00h 04m 03s',
+        transferUptime: '0d 00h 04m 03s',
+        online: true
+      },
+      {
+        id: 'd8',
+        name: 'Кирилл · Домашний ПК',
+        os: 'Windows 10 Pro 22H2',
+        ping: '—',
+        transferPing: '—',
+        country: 'Россия',
+        flag: 'ru',
+        ip: '203.0.113.199',
+        uptime: '0d 09h 08m 55s',
+        transferUptime: '0d 09h 08m 55s',
+        online: false
       }
-    };
+    ];
 
-    const deviceItems = document.querySelectorAll('.device-item');
-    const selName = document.getElementById('selName');
-    const selOS = document.getElementById('selOS');
-    const selPing = document.getElementById('selPing');
-    const selTime = document.getElementById('selTime');
-    const selIP = document.getElementById('selIP');
+    // Устройства в списке "Передать отчёт"
+    let transferDevices = [...devices];
 
-    deviceItems.forEach(item => {
+    // История переданных отчётов (по скриншотам)
+    let transferHistory = [
+      {
+        id: 'h1',
+        name: 'DESKTOP-R9M4T2V',
+        os: 'Windows 11 Home 23H2',
+        country: 'Россия',
+        flag: 'ru',
+        comment: 'тг там что то там',
+        date: '14.09.2026, 18:46:02'
+      },
+      {
+        id: 'h2',
+        name: 'LAPTOP-M2A7D4K',
+        os: 'Windows 11 Pro 23H2',
+        country: 'Россия',
+        flag: 'ru',
+        comment: '',
+        date: '14.09.2026, 01:07:12'
+      },
+      {
+        id: 'h3',
+        name: 'DESKTOP-7Q4N2K8',
+        os: 'Windows 11 Pro 23H2',
+        country: 'Россия',
+        flag: 'ru',
+        comment: 'Хочу продать за такую то цену 105 вот мой тг @idfenfnfsefusnfs так же мой крипто кошелек трх 20 - ащыугат...',
+        date: '14.09.2026, 00:55:24'
+      }
+    ];
+
+    // Состояние выбора
+    let overviewSelectedId = 'd1';
+    let devicesSelectedId = 'd4'; // На скриншоте 1 выделено DESKTOP-F2J9C7L
+    let transferSelectedId = 'd1'; // На скриншоте 2 выбрано DESKTOP-R9M4T2V (клик по нему снимает выбор -> скриншот 3)
+    let transferComment = '';
+
+    const monitorIconSVG = `<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>`;
+
+    // Переключение вкладок Sidebar
+    document.querySelectorAll('.nav-item').forEach(item => {
       item.addEventListener('click', () => {
-        // Убираем активный класс у всех
-        deviceItems.forEach(el => el.classList.remove('active'));
-        // Добавляем текущему
+        const targetView = item.getAttribute('data-view');
+        if (!targetView) return;
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
         item.classList.add('active');
 
-        // Обновляем правую панель
-        const id = item.getAttribute('data-id');
-        const data = devicesData[id];
-        if (data) {
-          selName.textContent = data.name;
-          selOS.textContent = data.os;
-          selPing.textContent = data.ping;
-          selTime.textContent = data.time;
-          selIP.textContent = data.ip;
+        document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+        const activeSec = document.getElementById('view-' + targetView);
+        if (activeSec) {
+          activeSec.classList.add('active');
         }
       });
     });
 
-    // Поиск по устройствам
-    const searchInput = document.getElementById('searchInput');
-    searchInput.addEventListener('input', (e) => {
-      const query = e.target.value.toLowerCase();
-      deviceItems.forEach(item => {
-        const name = item.querySelector('.device-name').textContent.toLowerCase();
-        const os = item.querySelector('.device-os').textContent.toLowerCase();
-        const ip = item.querySelector('.device-loc').textContent.toLowerCase();
-        const match = name.includes(query) || os.includes(query) || ip.includes(query);
-        item.style.display = match ? 'flex' : 'none';
+    // Рендер списка устройств (Обзор)
+    function renderOverviewDevices(filterText = '') {
+      const container = document.getElementById('overviewDeviceList');
+      const q = filterText.toLowerCase();
+      container.innerHTML = '';
+
+      devices.forEach(dev => {
+        const match = dev.name.toLowerCase().includes(q) ||
+                      dev.os.toLowerCase().includes(q) ||
+                      dev.country.toLowerCase().includes(q) ||
+                      dev.ip.toLowerCase().includes(q);
+        if (!match) return;
+
+        const el = document.createElement('div');
+        el.className = 'device-item' + (dev.id === overviewSelectedId ? ' active' : '');
+        el.innerHTML = `
+          <div class="device-left">
+            <div class="device-icon">${monitorIconSVG}</div>
+            <div class="device-details">
+              <div class="device-name">${dev.name}</div>
+              <div class="device-os">${dev.os} · ${dev.ping}</div>
+              <div class="device-loc"><span class="flag flag-${dev.flag}"></span> ${dev.country} · ${dev.ip}</div>
+              <div class="device-timer"><span class="green-dot"></span> Подключено: ${dev.uptime}</div>
+            </div>
+          </div>
+          <div class="device-badges">
+            <span class="badge badge-live">прямой эфир</span>
+            <span class="badge ${dev.online ? 'badge-online' : 'badge-offline'}">${dev.online ? 'онлайн' : 'офлайн'}</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          overviewSelectedId = dev.id;
+          renderOverviewDevices(document.getElementById('overviewSearchInput').value);
+          updateOverviewSelectedPanel();
+        });
+        container.appendChild(el);
       });
+    }
+
+    function updateOverviewSelectedPanel() {
+      const dev = devices.find(d => d.id === overviewSelectedId) || devices[0];
+      if (!dev) return;
+      document.getElementById('ovSelStatus').textContent = dev.online ? 'ОНЛАЙН' : 'ОФЛАЙН';
+      document.getElementById('ovSelStatus').style.color = dev.online ? 'var(--green-text)' : 'var(--text-muted)';
+      document.getElementById('ovSelName').textContent = dev.name;
+      document.getElementById('ovSelOS').textContent = dev.os;
+      document.getElementById('ovSelPing').textContent = dev.ping;
+      document.getElementById('ovSelTime').textContent = dev.uptime;
+      document.getElementById('ovSelCountry').innerHTML = `<span class="flag flag-${dev.flag}"></span> ${dev.country}`;
+      document.getElementById('ovSelIP').textContent = dev.ip;
+    }
+
+    // Рендер полного списка устройств (Вкладка "Устройства")
+    function renderFullDevices(filterText = '') {
+      const container = document.getElementById('fullDeviceList');
+      const q = filterText.toLowerCase();
+      container.innerHTML = '';
+
+      devices.forEach(dev => {
+        const match = dev.name.toLowerCase().includes(q) ||
+                      dev.os.toLowerCase().includes(q) ||
+                      dev.country.toLowerCase().includes(q) ||
+                      dev.ip.toLowerCase().includes(q);
+        if (!match) return;
+
+        const el = document.createElement('div');
+        el.className = 'device-item' + (dev.id === devicesSelectedId ? ' active' : '');
+        el.innerHTML = `
+          <div class="device-left">
+            <div class="device-icon">${monitorIconSVG}</div>
+            <div class="device-details">
+              <div class="device-name">${dev.name}</div>
+              <div class="device-os">${dev.os} · ${dev.ping}</div>
+              <div class="device-loc"><span class="flag flag-${dev.flag}"></span> ${dev.country} · ${dev.ip}</div>
+              <div class="device-timer"><span class="green-dot"></span> Подключено: ${dev.uptime}</div>
+            </div>
+          </div>
+          <div class="device-badges">
+            <span class="badge badge-live">прямой эфир</span>
+            <span class="badge ${dev.online ? 'badge-online' : 'badge-offline'}">${dev.online ? 'онлайн' : 'офлайн'}</span>
+          </div>
+        `;
+        el.addEventListener('click', () => {
+          devicesSelectedId = dev.id;
+          renderFullDevices(document.getElementById('devicesSearchInput').value);
+        });
+        container.appendChild(el);
+      });
+    }
+
+    // Рендер вкладки "Передать отчёт BETA"
+    function renderTransferView() {
+      const listEl = document.getElementById('transferDeviceList');
+      const formEl = document.getElementById('transferFormPanel');
+      const historyListEl = document.getElementById('historyList');
+
+      // 1. Левая колонка со списком устройств
+      listEl.innerHTML = '';
+      transferDevices.forEach(dev => {
+        const item = document.createElement('div');
+        item.className = 'transfer-device-item' + (dev.id === transferSelectedId ? ' selected' : '');
+        item.innerHTML = `
+          <div class="transfer-device-left">
+            <div class="device-icon">${monitorIconSVG}</div>
+            <div class="transfer-device-info">
+              <div class="transfer-device-name">${dev.name}</div>
+              <div class="transfer-device-sub">${dev.os} · ${dev.country}</div>
+            </div>
+          </div>
+          <div class="transfer-device-right">
+            <span class="${dev.online ? 'status-text-online' : 'status-text-offline'}">${dev.online ? 'ОНЛАЙН' : 'ОФЛАЙН'}</span>
+            <span class="ping-text">${dev.transferPing}</span>
+          </div>
+        `;
+        item.addEventListener('click', () => {
+          // Повторный клик снимает выделение (как на 3 скриншоте)
+          if (transferSelectedId === dev.id) {
+            transferSelectedId = null;
+          } else {
+            transferSelectedId = dev.id;
+          }
+          transferComment = '';
+          renderTransferView();
+        });
+        listEl.appendChild(item);
+      });
+
+      // 2. Правая колонка (выбранное устройство или пусто)
+      const selectedDev = transferDevices.find(d => d.id === transferSelectedId);
+      if (!selectedDev) {
+        formEl.innerHTML = `<div class="empty-device-state">Устройство не выбрано</div>`;
+      } else {
+        formEl.innerHTML = `
+          <div class="selected-check-top">
+            <div class="check-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <div class="selected-check-title">Устройство выбрано</div>
+          </div>
+
+          <div class="transfer-summary-card">
+            <div class="transfer-summary-left">
+              <div class="device-icon">${monitorIconSVG}</div>
+              <div>
+                <div class="transfer-summary-name">${selectedDev.name}</div>
+                <div class="transfer-summary-sub">${selectedDev.os} · ${selectedDev.country}</div>
+              </div>
+            </div>
+            <span class="badge ${selectedDev.online ? 'badge-online' : 'badge-offline'}">${selectedDev.online ? 'онлайн' : 'офлайн'}</span>
+          </div>
+
+          <div class="transfer-info-grid">
+            <div class="transfer-info-box">
+              <div class="transfer-info-label">СИСТЕМА</div>
+              <div class="transfer-info-val">${selectedDev.os}</div>
+            </div>
+            <div class="transfer-info-box">
+              <div class="transfer-info-label">СТРАНА</div>
+              <div class="transfer-info-val">${selectedDev.country}</div>
+            </div>
+            <div class="transfer-info-box">
+              <div class="transfer-info-label">PING</div>
+              <div class="transfer-info-val">${selectedDev.transferPing}</div>
+            </div>
+            <div class="transfer-info-box">
+              <div class="transfer-info-label">ПОДКЛЮЧЕНО</div>
+              <div class="transfer-info-val">${selectedDev.transferUptime}</div>
+            </div>
+          </div>
+
+          <label class="comment-label" for="transferCommentInput">Комментарий к передаче (необязательно)</label>
+          <textarea id="transferCommentInput" class="comment-textarea" maxlength="500" placeholder="Напишите комментарий для проверки...">${transferComment}</textarea>
+          <div class="comment-counter-row">
+            <span>До 500 символов</span>
+            <span id="commentCounter">${transferComment.length} / 500</span>
+          </div>
+
+          <div class="warning-box">
+            <div class="warning-title">После передачи</div>
+            <div class="warning-desc">Устройство будет удалено из списка этого пользователя и появится ниже в истории переданных отчётов. В этой версии передача работает только локально внутри страницы.</div>
+          </div>
+
+          <button class="transfer-submit-btn" id="transferSubmitBtn">Передать на проверку</button>
+        `;
+
+        const textarea = document.getElementById('transferCommentInput');
+        const counter = document.getElementById('commentCounter');
+        textarea.addEventListener('input', (e) => {
+          transferComment = e.target.value;
+          counter.textContent = `${transferComment.length} / 500`;
+        });
+
+        document.getElementById('transferSubmitBtn').addEventListener('click', () => {
+          // Форматируем текущую дату
+          const now = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          const dateStr = `${pad(now.getDate())}.${pad(now.getMonth() + 1)}.${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+          // Добавляем в начало истории
+          transferHistory.unshift({
+            id: 'h_' + Date.now(),
+            name: selectedDev.name,
+            os: selectedDev.os,
+            country: selectedDev.country,
+            flag: selectedDev.flag,
+            comment: transferComment.trim(),
+            date: dateStr
+          });
+
+          // Удаляем устройство из списка переданных
+          transferDevices = transferDevices.filter(d => d.id !== selectedDev.id);
+          transferSelectedId = null;
+          transferComment = '';
+          renderTransferView();
+        });
+      }
+
+      // 3. Нижняя панель — История переданных отчётов
+      document.getElementById('historyCountBadge').textContent = transferHistory.length;
+      historyListEl.innerHTML = '';
+
+      transferHistory.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        row.innerHTML = `
+          <div class="history-left">
+            <div class="device-icon">${monitorIconSVG}</div>
+            <div>
+              <div class="history-device-name">${item.name}</div>
+              <div class="history-device-sub">${item.os} · ${item.country}</div>
+              ${item.comment ? `<div class="history-comment">"${item.comment}"</div>` : ''}
+            </div>
+          </div>
+          <div class="history-right">
+            <span class="badge-transferred">ПЕРЕДАНО</span>
+            <span class="history-date">${item.date}</span>
+          </div>
+        `;
+        historyListEl.appendChild(row);
+      });
+    }
+
+    // Поиск в Обзоре и Устройствах
+    document.getElementById('overviewSearchInput').addEventListener('input', (e) => {
+      renderOverviewDevices(e.target.value);
     });
+    document.getElementById('devicesSearchInput').addEventListener('input', (e) => {
+      renderFullDevices(e.target.value);
+    });
+
+    // Первичная инициализация
+    renderOverviewDevices();
+    updateOverviewSelectedPanel();
+    renderFullDevices();
+    renderTransferView();
   </script>
 </body>
 </html>
